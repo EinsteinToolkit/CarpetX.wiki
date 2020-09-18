@@ -3,6 +3,30 @@
 * ideas: call schedule function with full MFab
 * ideas: use OpenMP tasking or similar to have a more task based
   scheduling
+
+# CarpetX implementation tasks
+
 * checkpoint / restart
 * subcycling in time, likely using runge-kutta prolongation
     * allow flexibiliy of subcycling vs no subcycling on a per level case,  currently partially implemented
+
+# CarpetX desired feature list
+
+Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
+
+* cell centered grid with AMR for fluid
+* vertex centered grid with AMR for metric
+* staggered grid for magnetic field
+* subcycling in time
+    * Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support)
+* some sort refluxing for fluid due to subcycling in time
+* some sort of monopole avoiding prolongation scheme for B
+* some sort of scheme that conserves magnetic flux at mesh refinement boundaries
+* interpolators to get values of fields at particle locations
+* reduction operators for min, max, sum etc.
+* checkpoint and recovery
+* 3d output for visualization
+* GPU support
+    * for RHS calculation
+    * for AMR operators
+    * for everything else
