@@ -6,7 +6,9 @@
 
 # CarpetX implementation tasks
 
+* vertex centered grid functions by default: done
 * checkpoint / restart
+* testing a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time
 * subcycling in time, likely using runge-kutta prolongation
     * allow flexibiliy of subcycling vs no subcycling on a per level case,  currently partially implemented
 
