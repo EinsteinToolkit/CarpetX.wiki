@@ -1,13 +1,13 @@
 # CarpetX ideas
 
-* ideas: call schedule function with full MFab
+* ideas: call scheduled functions with full MFab: done
 * ideas: use OpenMP tasking or similar to have a more task based
   scheduling
 
 # CarpetX implementation tasks
 
 * vertex centered grid functions by default: done
-* test multi-node GPU support
+* test multi-node GPU support: done
 * checkpoint / restart
 * test a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time
 * subcycling in time, likely using runge-kutta prolongation
