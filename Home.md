@@ -29,8 +29,8 @@ Science runs would be say a MHD driven supernova with tracer particles and a neu
 * interpolators to get values of fields at particle locations
 * reduction operators for min, max, sum etc.
 * checkpoint and recovery
-* 3d output for visualization
+* 3d output for visualization: done
 * GPU support
-    * for RHS calculation
+    * for RHS calculation: done
     * for AMR operators
     * for everything else
