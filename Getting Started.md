@@ -3,19 +3,19 @@ CarpetX requires:
 * a C++17 compiler, GNU compilers version 10 or later are known to work
 * if using CUDA, a new enough CUDA toolkit (version 10 at least to support C++17). Please see below for extra modifications required in that case.
 * access to a number of external libraries
-  * ADIOS
-  * BLAS / LAPACK
-  * AMReX
-  * GSL
-  * FFTW3
-  * hwloc
-  * HDF5
-  * NSIMD
-  * openPMD
-  * ssht
-  * Silo
-  * yaml_cpp
-  * zlib
+    * ADIOS
+    * BLAS / LAPACK
+    * AMReX
+    * GSL
+    * FFTW3
+    * hwloc
+    * HDF5
+    * NSIMD
+    * openPMD
+    * ssht
+    * Silo
+    * yaml_cpp
+    * zlib
 * modern version of CMake for the external libraries
 
 These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and thornlist.
