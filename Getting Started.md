@@ -1,0 +1,93 @@
+CarpetX requires:
+
+* a C++17 compiler, GNU compilers version 10 or later are known to work
+* if using CUDA, a new enough CUDA toolkit (version 10 at least to support C++17). Please see below for extra modifications required in that case.
+* a 
+* access to a number of external libraries
+** ADIOS
+** BLAS / LAPACK
+** AMReX
+** GSL
+** FFTW3
+** hwloc
+** HDF5
+** NSIMD
+** openPMD
+** ssht
+** Silo
+** yaml_cpp
+** zlib
+* modern version of CMake for the external libraries
+
+These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and thornlist.
+
+Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
+
+```
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
+./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/174d440ee6391da62297a296ea381ed8affefbd2/manifest/carpetx.th
+
+cd Cactus
+./simfactory/bin//sim setup-silent
+```
+
+the edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to `-g -std=gnu++17`, ie use C++17 instead of C++11. Then build:
+
+```
+./simfactory/bin/sim build --thornlist thornlists/carpetx.th
+```
+
+This will provide a minimal working version of CarpetX sufficient to get started but not very optimized an not using CUDA.
+
+If you are using a cluster then you will have to yourself make sure to use the correct option list etc.
+
+## CUDA support
+
+This is mostly untested, so please update as you find things out.
+
+To support CUDA some changes are required, currently also a different branch of AMReX:
+
+```
+cd repos/cactusamrex
+git checkout rhaas/cuda
+cd ../../
+```
+
+Then make a copy of the generic option list used by simfactory:
+
+```
+cp simfactory/mdb/optionlists/generic.cfg simfactory/mdb/optionlists/generic-cuda.cfg
+```
+
+and edit the copy to add at the end:
+
+```
+AMREX_ENABLE_CUDA=yes
+CPPFLAGS = -DSIMD_CPU
+CUCC = nvcc
+CUCCFLAGS = -compiler-bindir g++ -x cu -g -std=c++17 --compiler-options -std=gnu++17 --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
+CUCC_OPTIMISE_FLAGS=-O3
+```
+
+making sure to retain the previously applied change for `CXXFLAGS`:
+
+```
+CXXFLAGS=-g -std=gnu++17
+```
+
+Then enable CUDA in the thornlist by adding
+
+```
+enabled-thorns = ExternalLibraries/CUDA
+```
+
+to the `[default]` section of `simfactory2/etc/defs.local.ini` (or the section named after your workstation).
+
+Finally create a fresh configuration
+
+```
+./simfactory/bin/sim build --thornlist thornlists/carpetx.th --optionlist simfactory/mdb/optionlists/generic-cuda.cfg
+```
+
+You will only have to pass the `--thornlist` and `--optionlist` options for the first build since simfactory makes copies of the files and stores them in the configuration.
