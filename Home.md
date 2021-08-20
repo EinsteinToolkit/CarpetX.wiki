@@ -1,3 +1,6 @@
+# Getting started
+[Guide to getting started](getting_started)
+
 # CarpetX ideas
 
 * ideas: call scheduled functions with full MFab: done
