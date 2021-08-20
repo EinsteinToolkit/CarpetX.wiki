@@ -2,7 +2,6 @@ CarpetX requires:
 
 * a C++17 compiler, GNU compilers version 10 or later are known to work
 * if using CUDA, a new enough CUDA toolkit (version 10 at least to support C++17). Please see below for extra modifications required in that case.
-* a 
 * access to a number of external libraries
   * ADIOS
   * BLAS / LAPACK
