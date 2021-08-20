@@ -1,5 +1,5 @@
 # Getting started
-[Guide to getting started](getting_started)
+[Guide to getting started](Getting Started)
 
 # CarpetX ideas
 
