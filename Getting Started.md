@@ -65,8 +65,14 @@ and edit the copy to add at the end:
 AMREX_ENABLE_CUDA=yes
 CPPFLAGS = -DSIMD_CPU
 CUCC = nvcc
-CUCCFLAGS = -compiler-bindir g++ -x cu -g -std=c++17 --compiler-options -std=gnu++17 --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
-CUCC_OPTIMISE_FLAGS=-O3
+CUCCFLAGS = --compiler-bindir g++ -x cu -g -std=c++17 --compiler-options -std=gnu++17 --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
+CUCC_OPTIMISE_FLAGS=-O3 -fopenmp
+CUCC_PROFILE_FLAGS = -pg
+CUCC_WARN_FLAGS = -Wall
+CUCC_OPENMP_FLAGS = -fopenmp
+
+DISABLE_INT16=yes
+DISABLE_REAL16=yes
 ```
 
 making sure to retain the previously applied change for `CXXFLAGS`:
