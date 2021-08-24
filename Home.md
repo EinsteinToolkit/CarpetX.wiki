@@ -1,6 +1,9 @@
 # Getting started
 [Guide to getting started](Getting Started)
 
+# Con2Prim
+As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
+
 # CarpetX ideas
 
 * ideas: call scheduled functions with full MFab: done
