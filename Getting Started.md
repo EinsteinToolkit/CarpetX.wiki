@@ -59,11 +59,18 @@ Then make a copy of the generic option list used by simfactory:
 cp simfactory/mdb/optionlists/generic.cfg simfactory/mdb/optionlists/generic-cuda.cfg
 ```
 
-and edit the copy to add at the end:
+and edit the copy.
+
+First make sure to add to CPPFLAGS so that it includes:
+
+```
+CPPFLAGS = -DSIMD_CPU
+```
+
+then add at the end:
 
 ```
 AMREX_ENABLE_CUDA=yes
-CPPFLAGS = -DSIMD_CPU
 CUCC = nvcc
 CUCCFLAGS = --compiler-bindir g++ -x cu -g -std=c++17 --compiler-options -std=gnu++17 --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
 CUCC_OPTIMISE_FLAGS=-O3 -fopenmp
