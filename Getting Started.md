@@ -72,7 +72,7 @@ then add at the end:
 ```
 AMREX_ENABLE_CUDA=yes
 CUCC = nvcc
-CUCCFLAGS = --compiler-bindir g++ -x cu -g -std=c++17 --compiler-options -std=gnu++17 --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
+CUCCFLAGS = --compiler-bindir g++ -x cu -g -std=c++17 -D_GNU_SOURCE --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
 CUCC_OPTIMISE_FLAGS=-O3 -fopenmp
 CUCC_PROFILE_FLAGS = -pg
 CUCC_WARN_FLAGS = -Wall
