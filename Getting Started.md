@@ -43,6 +43,8 @@ If you are using a cluster then you will have to yourself make sure to use the c
 
 ## CUDA support
 
+When building AMReX, you need to decide whether CUDA is supported or not. If CUDA is supported, then a GPU is required at run time. It is not possible to configure AMReX with CUDA, and then to run without CUDA. In practice, I thus have two separate AMReX (and two separate Einstein Toolkit) builds.
+
 This is mostly untested, so please update as you find things out.
 
 To support CUDA some changes are required, currently also a different branch of AMReX:
