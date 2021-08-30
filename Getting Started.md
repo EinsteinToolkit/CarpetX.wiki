@@ -31,7 +31,12 @@ cd Cactus
 ./simfactory/bin//sim setup-silent
 ```
 
-the edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to `-g -std=gnu++17`, ie use C++17 instead of C++11. Then build:
+the edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to 
+
+```
+CXXFLAGS=-g -std=gnu++17
+```
+ie use C++17 instead of C++11. Then build:
 
 ```
 ./simfactory/bin/sim build --thornlist thornlists/carpetx.th
