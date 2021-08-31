@@ -10,8 +10,8 @@ These compilers are know to fail to compile the CPU version of CarpetX's thornli
 
 These compilers are known to compile the GPU version of CarpetX's thornlist:
 
-* 11.2
+* nvcc 11.2
 
 These compilers are known to not compile the GPU version of CarpetX's thornlist:
 
-* 9.X + GNU as host compile rsince it supports at most gcc 6.X which is too old for CarpetX
+* nvcc 9.X + GNU as host compile rsince it supports at most gcc 6.X which is too old for CarpetX
