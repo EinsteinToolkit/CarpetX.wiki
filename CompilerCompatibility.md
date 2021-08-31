@@ -1,0 +1,17 @@
+These compilers are known to compile the CPU version of CarpetX's thornlist:
+
+* GNU g++ 10
+* GNU g++ 8
+
+These compilers are know to fail to compile the CPU version of CarpetX's thornlist:
+
+* Intel icpc 19, due to incomplete C++17 support and ICE
+* GNU g++ 7, due to missing `tuple_size_v` and ICE
+
+These compilers are known to compile the GPU version of CarpetX's thornlist:
+
+* 11.2
+
+These compilers are known to not compile the GPU version of CarpetX's thornlist:
+
+* 9.X + GNU as host compile rsince it supports at most gcc 6.X which is too old for CarpetX
