@@ -36,7 +36,14 @@ the edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS`
 ```
 CXXFLAGS=-g -std=gnu++17
 ```
-ie use C++17 instead of C++11. Then build:
+ie use C++17 instead of C++11. If using gcc 8 then you will also have to explicitly link against [-lstdc++fs](https://stackoverflow.com/a/53531186) by adding a line:
+```
+LIBS = gfortran stdc++fs
+```
+to avoid link time errors.
+
+
+Then build:
 
 ```
 ./simfactory/bin/sim build --thornlist thornlists/carpetx.th
@@ -89,10 +96,12 @@ DISABLE_INT16=yes
 DISABLE_REAL16=yes
 ```
 
-making sure to retain the previously applied change for `CXXFLAGS`:
+making sure to retain the previously applied change for `CXXFLAGS` and possibly
+`LIBS` (if using gcc-8):
 
 ```
 CXXFLAGS=-g -std=gnu++17
+LIBS = gfortran stdc++fs
 ```
 
 Then enable CUDA in the thornlist by adding
