@@ -1,7 +1,7 @@
 These compilers are known to compile the CPU version of CarpetX's thornlist:
 
 * GNU g++ 10
-* GNU g++ 8
+* GNU g++ 8 (needs [-lstdc++fs](https://stackoverflow.com/a/53531186))
 
 These compilers are know to fail to compile the CPU version of CarpetX's thornlist:
 
