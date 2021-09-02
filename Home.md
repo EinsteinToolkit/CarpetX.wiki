@@ -1,4 +1,5 @@
-[![Build Status](https://jenkins.einsteintoolkit.ncsa.illinois.edu/job/CarpetX/badge/icon)](https://jenkins.einsteintoolkit.ncsa.illinois.edu/job/CarpetX/)
+ET Jenkins: [![Build Status](https://jenkins.einsteintoolkit.ncsa.illinois.edu/job/CarpetX/badge/icon)](https://jenkins.einsteintoolkit.ncsa.illinois.edu/job/CarpetX/)
+Azure: TBA
 
 # Getting started
 
