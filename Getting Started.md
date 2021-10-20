@@ -129,6 +129,8 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
 ```
 
+They are intended for use with the `master` branch of all thorns, that is they do *not* use `rhaas/cuda`.
+
 You should only run inside the batch queue. Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
 ```
 srun -A hpc_et_test1 -N 1 --pty bash
