@@ -119,3 +119,13 @@ Finally create a fresh configuration
 ```
 
 You will only have to pass the `--thornlist` and `--optionlist` options for the first build since simfactory makes copies of the files and stores them in the configuration.
+
+# Deep Bayou
+
+Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup for CarpetX.
+
+```
+/project/sbrandt/cfgs/spack.cfg # Use the CPU only
+/project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
+```
+Contact `sbrandt@cct.lsu.edu` to get project space.
