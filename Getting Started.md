@@ -128,4 +128,7 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 /project/sbrandt/cfgs/spack.cfg # Use the CPU only
 /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
 ```
+
+They are intended for use with the `master` branch of all thorns, that is they do *not* use `rhaas/cuda`.
+
 Contact `sbrandt@cct.lsu.edu` to get project space.
