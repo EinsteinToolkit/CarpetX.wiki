@@ -122,14 +122,21 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 # Deep Bayou
 
+Deep Bayou uses the thornlist in `azure-pipelines/carpetx-cuda.th`:
+
+```
+./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx-cuda.th
+```
+
+Which uses the `master` branch of all thorns and helper libraries in CarpetX, that is it does *not* use `rhaas/cuda` or the ExternalLibraries in rhaas80's GitHub account.
+
+
 Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup for CarpetX.
 
 ```
 /project/sbrandt/cfgs/spack.cfg # Use the CPU only
 /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
 ```
-
-They are intended for use with the `master` branch of all thorns, that is they do *not* use `rhaas/cuda`.
 
 You should only run inside the batch queue. Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
 ```
