@@ -1,3 +1,6 @@
+Erik is using GCC 10.2 when using CUDA, and only CUDA 11.2.2. 
+No combination for more modern  versions that work has been found (https://bitbucket.org/eschnett/cactusamrex/issues/6/static-assert-on-sizeof-char-sizeof).
+
 These compilers are known to compile the CPU version of CarpetX's thornlist:
 
 * GNU g++ 11
@@ -18,4 +21,5 @@ These compilers are known to not compile the GPU version of CarpetX's thornlist:
 
 * nvcc 9.X + GNU as host compiler since it supports at most gcc 6.X which is too old for CarpetX
 * nvcc 10.1 (or less) does not support C++17
-* all versions prior to 11 (https://en.cppreference.com/w/cpp/compiler_support/17) due to lack of C++17
+* all versions of nvcc prior to 11 (https://en.cppreference.com/w/cpp/compiler_support/17) due to lack of  C++17
+* nvcc 11.4 fails in a static assert on size of `unique_C_ptr`
