@@ -125,6 +125,8 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 Deep Bayou uses the thornlist in `azure-pipelines/carpetx-cuda.th`:
 
 ```
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
 ./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx-cuda.th
 ```
 
@@ -136,6 +138,25 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 ```
 /project/sbrandt/cfgs/spack.cfg # Use the CPU only
 /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
+```
+
+To use it, add these lines to your `simfactory/etc/defs.local.ini`:
+```
+[db1.hpc.lsu.edu]
+# Use the GPU
+optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
+# Use the CPU only
+#optionlist = /project/sbrandt/cfgs/spack.cfg
+envsetup = <<EOF
+export SPACK_ROOT=/project/sbrandt/spack
+source $SPACK_ROOT/share/spack/setup-env.sh
+eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
+EOF
+```
+
+Then compile using:
+```
+./simfactory/bin/sim build --thornlist thornlists/carpetx-cuda.th
 ```
 
 You should only run inside the batch queue. Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
