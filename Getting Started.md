@@ -18,7 +18,7 @@ CarpetX requires:
     * zlib
 * modern version of CMake for the external libraries
 
-These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and thornlist.
+These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and a thornlist.
 
 Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
 
@@ -55,6 +55,8 @@ If you are using a cluster then you will have to yourself make sure to use the c
 
 ## CUDA support
 
+These steps are for **typical Ubuntu/Linux workstations** and assume the same setup as the preceding section.
+
 When building AMReX, you need to decide whether CUDA is supported or not. If CUDA is supported, then a GPU is required at run time. It is not possible to configure AMReX with CUDA, and then to run without CUDA. In practice, I thus have two separate AMReX (and two separate Einstein Toolkit) builds.
 
 This is mostly untested, so please update as you find things out.
@@ -66,6 +68,8 @@ cd repos/cactusamrex
 git checkout rhaas/cuda
 cd ../../
 ```
+
+This branch contains branches of the GPU using thorns in cactusamrex that build using `CUCC` instead of `CXX` when `AMREX_ENABLDE_GPU` is true. They rely on thorn `CUDA` (see below) to correctly link.
 
 Then make a copy of the generic option list used by simfactory:
 
@@ -110,7 +114,7 @@ Then enable CUDA in the thornlist by adding
 enabled-thorns = ExternalLibraries/CUDA
 ```
 
-to the `[default]` section of `simfactory2/etc/defs.local.ini` (or the section named after your workstation).
+to the `[default]` section of `simfactory2/etc/defs.local.ini` (or the section named after your workstation). This thorn adjusts Cactus' link rules so that CUDA code is correctly linked.
 
 Finally create a fresh configuration
 
@@ -151,6 +155,13 @@ envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
+# TODO: set these in the option list
+export ADIOS2_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/adios2-2.7.1-pstsw2vgllf2xakahykclno5x6dq7tl5/lib64
+export OPENPMD_API_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/openpmd-api-0.14.2-ibqnlb64hwxg76quf52dbk3fa4dzjkqq/lib64
+EOF
+# There is currently not PETSc in the spack tree
+disabled-thorns = <<EOF
+ExternalLibraries/PETSc
 EOF
 ```
 
@@ -167,6 +178,6 @@ To actually run your code, you need to do something like this:
 ```
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
-spack load mpich
+eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 mpirun -np 2 ./exe/cactus_sim parfile
 ```
