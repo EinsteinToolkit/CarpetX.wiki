@@ -158,11 +158,17 @@ eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 # TODO: set these in the option list
 export ADIOS2_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/adios2-2.7.1-pstsw2vgllf2xakahykclno5x6dq7tl5/lib64
 export OPENPMD_API_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/openpmd-api-0.14.2-ibqnlb64hwxg76quf52dbk3fa4dzjkqq/lib64
+CUDA_DIR=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/cuda-11.0.2-u57vj3rvod5isrck7w6jvcsfdtkzo3jp
 EOF
 # There is currently not PETSc in the spack tree
 disabled-thorns = <<EOF
 ExternalLibraries/PETSc
 EOF
+# Used only with branch rhaas/cuda, not with master
+enabled-thorns = <<EOF
+ExternalLibraries/CUDA
+EOF
+
 ```
 
 Then compile using:
