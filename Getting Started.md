@@ -155,6 +155,7 @@ envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
+eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 # for PETSC
 export PETSC_ARCH_LIBS=petsc
 # typos in option list
