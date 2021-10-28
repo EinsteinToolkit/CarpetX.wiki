@@ -132,6 +132,9 @@ Deep Bayou uses the thornlist in `azure-pipelines/carpetx-cuda.th`:
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
 chmod a+x GetComponents
 ./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx-cuda.th
+
+cd Cactus
+./simfactory/bin//sim setup-silent
 ```
 
 Which uses the `master` branch of all thorns and helper libraries in CarpetX, that is it does *not* use `rhaas/cuda` or the ExternalLibraries in rhaas80's GitHub account.
