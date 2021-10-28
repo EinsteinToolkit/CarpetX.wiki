@@ -164,6 +164,8 @@ export PETSC_ARCH_LIBS=petsc
 # typos in option list
 export OPENPMD_API_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/openpmd-api-0.14.2-ibqnlb64hwxg76quf52dbk3fa4dzjkqq/lib64
 export ADIOS2_LIB_DIRS=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/adios2-2.7.1-pstsw2vgllf2xakahykclno5x6dq7tl5/lib64
+# Used only with branch rhaas/cuda, not with master
+export CUDA_DIR=/ddnA/project/sbrandt/spack/opt/spack/linux-rhel7-cascadelake/gcc-9.4.0/cuda-11.0.2-u57vj3rvod5isrck7w6jvcsfdtkzo3jp/
 EOF
 # Used only with branch rhaas/cuda, not with master
 enabled-thorns = <<EOF
