@@ -181,5 +181,6 @@ To actually run your code, you need to do something like this:
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
+eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 mpirun -np 2 ./exe/cactus_sim parfile
 ```
