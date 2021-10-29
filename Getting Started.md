@@ -160,9 +160,10 @@ source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 EOF
-# Used only with branch rhaas/cuda, not with master
+# ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
 enabled-thorns = <<EOF
 ExternalLibraries/CUDA
+ExternalLibraries/RePrimAnd
 EOF
 
 ```
