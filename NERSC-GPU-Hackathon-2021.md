@@ -66,9 +66,10 @@ where `$USER` is your username on NERSC. Then
 Switch simfactory the `rhaas/perlmutter` branch, switch `cactusamrex` to `rhaas/cuda`:
 
 ```
+cd Cactus
 cd repos/simfactory2
 git checkout rhaas/perlmutter
-cd ../repos/cactusamrex
+cd ../cactusamrex
 git checkout rhaas/cuda
 cd ../../
 ```
@@ -123,6 +124,7 @@ Then get the code:
 Switch simfactory the `rhaas/summit-gpu` branch, switch `cactusamrex` to `rhaas/cuda`:
 
 ```
+cd Cactus
 cd repos/simfactory2
 git checkout rhaas/summit-gpu
 cd ../repos/cactusamrex
