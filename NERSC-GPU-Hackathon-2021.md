@@ -34,7 +34,9 @@ and set up the modules required:
 
 ```
 module load gcc/9.3.0
-source foo/sbrant/spack.sh # this may still fail right now
+export SPACK_ROOT=/global/u2/s/sbrandt/spack
+# this next line may fail with "please set spakc prefix" due to missing executable permission on $SPACK_ROOT/bin/spack
+source $SPACK_ROOT/share/spack/setup-env.sh
 ```
 
 Then compile Cactus:
