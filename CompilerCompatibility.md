@@ -22,4 +22,5 @@ These compilers are known to not compile the GPU version of CarpetX's thornlist:
 
 * nvcc 9.X + GNU as host compiler since it supports at most gcc 6.X which is too old for CarpetX
 * all versions of nvcc prior to 11 (https://en.cppreference.com/w/cpp/compiler_support/17) due to lack of  C++17
+* nvcc 11.0.3 as provided by Summit's cuda/11.0.3 modules fails with invalid memory access in cicc in AMReX or ADIOS
 * nvcc 11.4 fails in a static assert on size of `unique_C_ptr`
