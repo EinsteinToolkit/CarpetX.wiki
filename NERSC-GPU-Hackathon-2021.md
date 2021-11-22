@@ -88,3 +88,97 @@ Run a test:
 ```
 ./simfactory/bin/sim submit --allocation m3374 --cores 128 --walltime 0:5:0 --parfile repos/cactusamrex/WaveToyGPU/par/planewave-gpu.par planewave-gpu-01
 ```
+
+# Ascent / Summit
+
+## Spack
+
+TODO: add this
+
+## ExternalLibraries
+
+These instructions were tested on Summit since I (Roland) do not yet have access to Ascent, which is the open, training system using Summit hardware.
+
+Log in:
+
+```
+ssh $USER@summit.olcf.ornl.gov
+```
+
+where `$USER` is your username on NERSC. Then *change* to scratch (I got build failures when I tried to build in `$HOME` which uses NFS):
+
+```
+cd /gpfs/alpine/*/scratch/$USER
+```
+
+and note down this path using
+
+```
+pwd -P
+```
+
+Then get the code:
+
+```
+./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/d659fbcb2593ab4816040c3b0b16203bc3c22ffe/manifest/carpetx.th
+```
+
+Switch simfactory the `rhaas/summit-gpu` branch, switch `cactusamrex` to `rhaas/cuda`:
+
+```
+cd repos/simfactory2
+git checkout rhaas/summit-gpu
+cd ../repos/cactusamrex
+git checkout rhaas/cuda
+cd ../../
+```
+
+Change summit's machine description to cause the updated files by editing `simfactory/etc/defs.local.ini` and adding a section for summit:
+
+```
+[summit]
+# you may have to adjust the allocation
+allocation = GEN170
+enabled-thorns = <<EOF
+ExternalLibraries/CUDA
+CarpetX/WaveToyGPU
+EOF
+optionlist = summit-gpu.cfg
+# load some additional modules
+envsetup = <<EOF
+    [ -n "$LMOD_CMD" ] || source /etc/profile
+    module unload boost || true
+    module unload spectrum-mpi || true
+    module unload gcc || true
+    module unload xl || true
+    module unload cuda || true
+    module load gcc/9.3.0 &&
+    module load spectrum-mpi/10.4.0.3-20210112 &&
+    module load cuda/11.3.1 &&
+    module load gsl/2.5 &&
+    module load hdf5/1.10.7 &&
+    module load boost/1.77.0 &&
+    module load openblas/0.3.17 &&
+    module load fftw/3.3.8 &&
+    module load curl/7.79.0 &&
+    module load hwloc/2.5.0 &&
+    module load hypre/2.22.0-cpu &&
+    module load papi/6.0.0.1 &&
+    module load perl/5.30.1 &&
+    module load petsc/3.15.4-no_cuda &&
+    module load zlib/1.2.11 &&
+    module load cmake/3.21.3
+EOF
+```
+
+Set up user name etc for Summit:
+
+```
+./simfactory/bin/sim setup-silent
+```
+
+Compile:
+
+```
+./simfactory/bin/sim build --thornlist thornlists/carpetx.th
+```
