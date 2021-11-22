@@ -112,12 +112,6 @@ where `$USER` is your username on NERSC. Then *change* to scratch (I got build f
 cd /gpfs/alpine/*/scratch/$USER
 ```
 
-and note down this path using
-
-```
-pwd -P
-```
-
 Then get the code:
 
 ```
