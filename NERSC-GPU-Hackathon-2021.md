@@ -128,9 +128,15 @@ Switch simfactory the `rhaas/summit-gpu` branch, switch `cactusamrex` to `rhaas/
 cd Cactus
 cd repos/simfactory2
 git checkout rhaas/summit-gpu
-cd ../repos/cactusamrex
+cd ../cactusamrex
 git checkout rhaas/cuda
 cd ../../
+```
+
+Set up user name etc for Summit:
+
+```
+./simfactory/bin/sim setup-silent
 ```
 
 Change summit's machine description to cause the updated files by editing `simfactory/etc/defs.local.ini` and adding a section for summit:
@@ -169,12 +175,6 @@ envsetup = <<EOF
     module load zlib/1.2.11 &&
     module load cmake/3.21.3
 EOF
-```
-
-Set up user name etc for Summit:
-
-```
-./simfactory/bin/sim setup-silent
 ```
 
 Compile:
