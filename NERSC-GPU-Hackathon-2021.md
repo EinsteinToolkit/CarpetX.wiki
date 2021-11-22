@@ -71,9 +71,10 @@ git checkout rhaas/cuda
 cd ../../
 ```
 
-Set up user name etc for perlmutter:
+Set up user name etc. for perlmutter:
 
 ```
+echo perlmutter-p1 >~/.hostname
 ./simfactory/bin/sim setup-silent
 ```
 
