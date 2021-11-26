@@ -60,7 +60,8 @@ ssh $USER@perlmutter-p1.nersc.gov
 where `$USER` is your username on NERSC. Then
 
 ```
-./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/d659fbcb2593ab4816040c3b0b16203bc3c22ffe/manifest/carpetx.th
+svn export --force https://github.com/shankar-1729/GRHydroX/trunk/thornlists/grhydrox.th
+./GetComponents --root Cactus --parallel grhydrox.th
 ```
 
 Switch simfactory the `rhaas/perlmutter` branch, switch `cactusamrex` to `rhaas/cuda`:
