@@ -85,7 +85,7 @@ echo perlmutter-p1 >~/.hostname
 Compile:
 
 ```
-./simfactory/bin/sim build --thornlist thornlists/carpetx.th
+./simfactory/bin/sim build --thornlist thornlists/grhydrox.th
 ```
 
 Run a test:
