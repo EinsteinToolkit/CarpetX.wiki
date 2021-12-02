@@ -215,6 +215,8 @@ Then get the code:
 
 ```
 module load subversion
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/d659fbcb2593ab4816040c3b0b16203bc3c22ffe/manifest/carpetx.th
 ```
 
