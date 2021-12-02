@@ -155,8 +155,11 @@ ssh $USER@perlmutter-p1.nersc.gov
 where `$USER` is your username on NERSC. Then
 
 ```
-svn export --force https://github.com/shankar-1729/GRHydroX/trunk/thornlists/grhydrox.th
-./GetComponents --root Cactus --parallel grhydrox.th
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
+
+git clone git@github.com:shankar-1729/GRHydroX
+./GetComponents --root Cactus --parallel GRHydroX/thornlists/grhydrox.th
 ```
 
 Switch simfactory the `rhaas/perlmutter` branch, switch `cactusamrex` to `rhaas/cuda`:
