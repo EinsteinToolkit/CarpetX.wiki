@@ -150,6 +150,8 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 To use it, add these lines to your `simfactory/etc/defs.local.ini`:
 ```
 [db1.hpc.lsu.edu]
+allocation =  hpc_et_test1
+
 # Use the GPU
 #optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
 # Use the CPU only
