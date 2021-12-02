@@ -2,14 +2,103 @@ For the hackathon we will be using (in order):
 
 
 * Perlmutter Phase 1
-* Ascent
 * deep bayou
+* Ascent
 
 Steve Brandt and Roland Haas worked a bit to see how to compile on these systems and came up with two methods. One "spack" uses pre-compiled libraries provided by a spack installation that Steve created and he other "ExternalLibraries" uses the tarballs in the ExternalLibraries to compiled code.
 
 These instructions assume that you are familiar with Cactus and Simfactory. You may want to consult [Getting Started](Getting%20Started) if you are not.
 
 These instructions are currently work-in-progress, please report any issues that you find via the shared GRHydroX team chat (or a ticket here). Please do not use direct messages to Steve or Roland (they may get lost) for these.
+
+# Deeb Bayou
+
+*WIP* USE AT YOUR OWN RISK!
+
+To avoid confusion this is a copy of Getting Started but using the GRHydroX thorn list
+
+Since the source code repo is private you have to work a bit to get it. Simplest is to checkout on on you laptop and then use simfactory/bin/sim sync to copy to deep bayou.
+
+For this to work you will have to have a public / private key set up with GitHub.
+
+First clone the source code repo to get the thornlist:
+
+```
+git clone git@github.com:shankar-1729/GRHydroX
+``` 
+
+The use this to check out the remainder of the code:
+
+```
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
+
+./GetComponents --root Cactus --parallel GRHydroX/thornlists/grhydrox.th
+```
+
+Then, *still on you laptop*, set up simfactory:
+
+```
+cd Cactus
+./simfactory/bin/sim setup-silent
+```
+
+and *add* a section to `simfactory/etc/defs.local.ini` to override some settings:
+
+```
+[db1.hpc.lsu.edu]
+user = <YOUR-DB1-USER-NAME>
+
+allocation =  hpc_et_test1
+sourcebasedir = /ddnA/project/sbrandt/carpetx/@USER@
+
+# Use the GPU
+#optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
+# Use the CPU only
+#optionlist = /project/sbrandt/cfgs/spack.cfg
+# Use for hackathon
+optionlist = /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg
+
+runscript = /work/eschnett/Cactus/simfactory/mdb/runscripts/db-gpu.run
+
+envsetup = <<EOF
+export SPACK_ROOT=/project/sbrandt/spack
+source $SPACK_ROOT/share/spack/setup-env.sh
+eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
+eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
+EOF
+#ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
+# enabled-thorns = <<EOF
+# ExternalLibraries/CUDA
+# ExternalLibraries/RePrimAnd
+#EOF
+```
+
+where you should replace *only* `<YOUR-DB1-USER-NAME>` by your user name on db1.
+
+After that copy the code to db1:
+
+```
+./simfactory/bin/sim sync db1.hpc.lsu.edu
+```
+
+and log in to db1:
+
+```
+./simfactory/bin/sim login db1.hpc.lsu.edu
+```
+
+Finally compile the thornlist (on db1):
+
+```
+./simfactory/bin/sim build -j8 --thornlist thornlists/grhydrox.th
+```
+
+and run Erik's test parfile:
+
+```
+./simfactory/bin/sim test-gpu-01 --parfile=arrangements/GRHydroX/GRHydroX/par/test.par --procs=24 --num-threads=24
+```
 
 # Perlmutter Phase 1
 ## Spack
