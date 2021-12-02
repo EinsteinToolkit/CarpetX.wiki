@@ -193,3 +193,10 @@ eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 mpirun -np 2 ./exe/cactus_sim parfile
 ```
+There is project disk space available (work will be deleted after 60 days)
+
+Just make a directory as follows
+```
+mkdir -p /project/sbrandt/carpetx/$USER
+```
+And then work in `/project/sbrandt/carpetx/$USER`
