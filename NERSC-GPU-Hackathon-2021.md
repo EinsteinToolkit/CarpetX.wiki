@@ -97,7 +97,7 @@ Finally compile the thornlist (on db1):
 and run Erik's test parfile:
 
 ```
-./simfactory/bin/sim test-gpu-01 --parfile=arrangements/GRHydroX/GRHydroX/par/test.par --procs=24 --num-threads=24
+./simfactory/bin/sim submit test-gpu-01 --parfile=arrangements/GRHydroX/GRHydroX/par/test.par --procs=24 --num-threads=24
 ```
 
 # Perlmutter Phase 1
