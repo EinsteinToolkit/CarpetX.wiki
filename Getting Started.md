@@ -151,20 +151,22 @@ To use it, add these lines to your `simfactory/etc/defs.local.ini`:
 ```
 [db1.hpc.lsu.edu]
 # Use the GPU
-optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
+#optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
 # Use the CPU only
 #optionlist = /project/sbrandt/cfgs/spack.cfg
+# Use for hackathon
+#optionlist = /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg
 envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 EOF
-# ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
-enabled-thorns = <<EOF
-ExternalLibraries/CUDA
-ExternalLibraries/RePrimAnd
-EOF
+#ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
+# enabled-thorns = <<EOF
+# ExternalLibraries/CUDA
+# ExternalLibraries/RePrimAnd
+#EOF
 
 ```
 
