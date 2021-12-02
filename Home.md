@@ -9,6 +9,9 @@ Azure: TBA
 # Con2Prim
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
+# NERSC Hackathon
+* [Wiki root for the hackathon](NERSC-GPU-Hackathon-2021)
+
 # CarpetX ideas
 
 * ideas: call scheduled functions with full MFab: done
