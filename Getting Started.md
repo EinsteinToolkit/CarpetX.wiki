@@ -145,6 +145,7 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 ```
 /project/sbrandt/cfgs/spack.cfg # Use the CPU only
 /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
+/work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg # for hackathon
 ```
 
 To use it, add these lines to your `simfactory/etc/defs.local.ini`:
@@ -157,7 +158,10 @@ allocation =  hpc_et_test1
 # Use the CPU only
 #optionlist = /project/sbrandt/cfgs/spack.cfg
 # Use for hackathon
-#optionlist = /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg
+optionlist = /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg
+
+runscript = /work/eschnett/Cactus/simfactory/mdb/runscripts/db-gpu.run
+
 envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
 source $SPACK_ROOT/share/spack/setup-env.sh
