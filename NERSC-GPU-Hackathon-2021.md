@@ -88,6 +88,12 @@ and log in to db1:
 ./simfactory/bin/sim login db1.hpc.lsu.edu
 ```
 
+Then set up some symbolic links to provide directories the run script expects:
+
+```
+ln -s /ddnA/work/eschnett/Cactus/view-cuda ./
+```
+
 Finally compile the thornlist (on db1):
 
 ```
