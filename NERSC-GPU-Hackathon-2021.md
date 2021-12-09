@@ -13,8 +13,6 @@ These instructions are currently work-in-progress, please report any issues that
 
 # Deeb Bayou
 
-*WIP* USE AT YOUR OWN RISK!
-
 To avoid confusion this is a copy of Getting Started but using the GRHydroX thorn list
 
 Since the source code repo is private you have to work a bit to get it. Simplest is to checkout on on you laptop and then use simfactory/bin/sim sync to copy to deep bayou.
@@ -152,7 +150,11 @@ Log in to Perlmutter phase 1:
 ssh $USER@perlmutter-p1.nersc.gov
 ```
 
-where `$USER` is your username on NERSC. Then
+where `$USER` is your username on NERSC. 
+
+Since the source code repo is private you have to work a bit to get it. Simplest is to checkout on on you laptop and then use simfactory/bin/sim sync to copy to deep bayou.
+
+So
 
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
@@ -173,6 +175,23 @@ git checkout rhaas/cuda
 cd ../GRHydroX
 git checkout rhaas/cuda
 cd ../../
+```
+Then, *still on you laptop*, set up simfactory:
+
+```
+cd Cactus
+./simfactory/bin/sim setup-silent
+```
+
+After that copy the code to perlmutter
+
+```
+./simfactory/bin/sim sync perlmutter-p1
+
+and log in to perlmuter:
+
+```
+./simfactory/bin/sim login perlmutter
 ```
 
 Set up user name etc. for perlmutter:
