@@ -144,14 +144,6 @@ make -j8 sim
 
 This mostly follows [Getting Started](Getting%20Started) using the same type of thorns.
 
-Log in to Perlmutter phase 1:
-
-```
-ssh $USER@perlmutter-p1.nersc.gov
-```
-
-where `$USER` is your username on NERSC. 
-
 Since the source code repo is private you have to work a bit to get it. Simplest is to checkout on on you laptop and then use simfactory/bin/sim sync to copy to deep bayou.
 
 So
@@ -195,18 +187,18 @@ After that copy the code to perlmutter
 
 ```
 ./simfactory/bin/sim sync perlmutter-p1
+```
 
 and log in to perlmuter:
 
 ```
-./simfactory/bin/sim login perlmutter
+./simfactory/bin/sim login perlmutter-p1
 ```
 
 Set up user name etc. for perlmutter:
 
 ```
 echo perlmutter-p1 >~/.hostname
-./simfactory/bin/sim setup-silent
 ```
 
 Compile:
@@ -218,7 +210,7 @@ Compile:
 Run a test:
 
 ```
-./simfactory/bin/sim submit --allocation m3374 --cores 128 --walltime 0:5:0 --parfile repos/cactusamrex/WaveToyGPU/par/planewave-gpu.par planewave-gpu-01
+./simfactory/bin/sim submit --cores 128 --walltime 0:5:0 --parfile repos/cactusamrex/WaveToyGPU/par/planewave-gpu.par planewave-gpu-01
 ```
 
 # Ascent / Summit
