@@ -179,9 +179,17 @@ cd ../../
 Then, *still on you laptop*, set up simfactory:
 
 ```
-cd Cactus
 ./simfactory/bin/sim setup-silent
 ```
+
+and *add* a section to `simfactory/etc/defs.local.ini` to override some settings:
+
+```
+[permutter-p1]
+user = <YOUR-PERLMUTTER-USER-NAME>
+allocation = m3374
+```
+
 
 After that copy the code to perlmutter
 
