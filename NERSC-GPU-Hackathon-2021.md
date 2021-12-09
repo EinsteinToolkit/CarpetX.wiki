@@ -179,7 +179,7 @@ and *add* a section to `simfactory/etc/defs.local.ini` to override some settings
 ```
 [perlmutter-p1]
 user = <YOUR-PERLMUTTER-USER-NAME>
-allocation = m3374
+allocation = ntrain9
 ```
 
 
