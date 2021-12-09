@@ -162,13 +162,15 @@ git clone git@github.com:shankar-1729/GRHydroX
 ./GetComponents --root Cactus --parallel GRHydroX/thornlists/grhydrox.th
 ```
 
-Switch simfactory the `rhaas/perlmutter` branch, switch `cactusamrex` to `rhaas/cuda`:
+Switch simfactory the `rhaas/perlmutter` branch, switch `cactusamrex` and `GRHydroX` to `rhaas/cuda`:
 
 ```
 cd Cactus
 cd repos/simfactory2
 git checkout rhaas/perlmutter
 cd ../cactusamrex
+git checkout rhaas/cuda
+cd ../GRHydroX
 git checkout rhaas/cuda
 cd ../../
 ```
