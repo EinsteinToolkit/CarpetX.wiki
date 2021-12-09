@@ -223,13 +223,15 @@ chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/d659fbcb2593ab4816040c3b0b16203bc3c22ffe/manifest/carpetx.th
 ```
 
-Switch simfactory the `rhaas/summit-gpu` branch, switch `cactusamrex` to `rhaas/cuda`:
+Switch simfactory the `rhaas/summit-gpu` branch, switch `cactusamrex` and `GRHydroX` to `rhaas/cuda`:
 
 ```
 cd Cactus
 cd repos/simfactory2
 git checkout rhaas/summit-gpu
 cd ../cactusamrex
+git checkout rhaas/cuda
+cd ../GRHydroX
 git checkout rhaas/cuda
 cd ../../
 ```
