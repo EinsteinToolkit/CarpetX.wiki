@@ -14,7 +14,7 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * ideas: call scheduled functions with full MFab: done
 * ideas: use OpenMP tasking or similar to have a more task based
   scheduling
-* [hydro code work item ideas](hydro-code-work-items)
+* [work item ideas](work-items)
 
 # CarpetX implementation tasks
 
