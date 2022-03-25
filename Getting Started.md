@@ -126,6 +126,8 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 # Deep Bayou
 
+Note: If debugging with nsys on Deep Bayou, please set and export the TMPDIR variable to something like /work/$USER/tmp. The nsys program generates lots of data and causes trouble for the /tmp file system.
+
 Deep Bayou uses the thornlist in `azure-pipelines/carpetx-cuda.th`:
 
 ```
