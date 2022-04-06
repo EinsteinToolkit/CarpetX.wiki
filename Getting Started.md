@@ -153,7 +153,7 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup
 To use it, add these lines to your `simfactory/etc/defs.local.ini`:
 ```
 [db1.hpc.lsu.edu]
-allocation =  hpc_et_test1
+allocation =  hpc_et_test2
 
 # Use the GPU
 #optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
@@ -185,7 +185,7 @@ Then compile using:
 
 You should only run inside the batch queue. Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
 ```
-srun -A hpc_et_test1 -N 1 --pty bash
+srun -A hpc_et_test2 -N 1 --pty bash
 ```
 To actually run your code, you need to do something like this:
 ```
