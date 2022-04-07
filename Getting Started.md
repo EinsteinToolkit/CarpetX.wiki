@@ -203,7 +203,7 @@ mkdir -p /project/sbrandt/carpetx/$USER
 ```
 And then work in `/project/sbrandt/carpetx/$USER`
 
-#SMIC
+# SMIC
 
 If Deep Bayou is not working for some reason, you can use smic (smic.hpc.lsu.edu). It has older GPUs, but it should work. I was able to compile carpetx (with no petsc), using the following config:
 ```
