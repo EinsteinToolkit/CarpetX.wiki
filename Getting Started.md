@@ -128,12 +128,20 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 Note: If debugging with nsys on Deep Bayou, please set and export the TMPDIR variable to something like /work/$USER/tmp. The nsys program generates lots of data and causes trouble for the /tmp file system.
 
-Deep Bayou uses the thornlist in `azure-pipelines/carpetx-cuda.th`:
+Avoid working on `/home` as it has limited storage. Instead, create your workspace with your user name at:
+
+```
+mkdir /ddnA/project/sbrandt/carpetx/$USER
+
+cd /ddnA/project/sbrandt/carpetx/$USER
+```
+
+Deep Bayou uses the thornlist in `azure-pipelines/carpetx.th`:
 
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
 chmod a+x GetComponents
-./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx-cuda.th
+./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
@@ -142,27 +150,24 @@ cd Cactus
 Which uses the `master` branch of all thorns and helper libraries in CarpetX, that is it does *not* use `rhaas/cuda` or the ExternalLibraries in rhaas80's GitHub account.
 
 
-Note that on Deep Bayou (db1.hpc.lsu.edu), the following two cfg files are setup for CarpetX.
+Note that on Deep Bayou (db1.hpc.lsu.edu), the following cfg files are setup for CarpetX.
 
 ```
-/project/sbrandt/cfgs/spack.cfg # Use the CPU only
-/project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
-/work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg # for hackathon
+# /project/sbrandt/cfgs/spack.cfg # Use the CPU only
+# /project/sbrandt/cfgs/spack-cuda.cfg # Use the GPU
+# /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg # for hackathon
+/ddnA/project/sbrandt/carpetx/$USER/Cactus/repos/cactusamrex/azure-pipelines/deep-bayou.cfg # recommended
 ```
 
-To use it, add these lines to your `simfactory/etc/defs.local.ini`:
+To use it, add these lines to your `simfactory/etc/defs.local.ini`, and set the absolute path the `optionlist` file replacing your user name in `<USER>`:
 ```
 [db1.hpc.lsu.edu]
 allocation =  hpc_et_test2
 
-# Use the GPU
-#optionlist = /project/sbrandt/cfgs/spack-cuda.cfg
-# Use the CPU only
-#optionlist = /project/sbrandt/cfgs/spack.cfg
-# Use for hackathon
-optionlist = /work/eschnett/Cactus/simfactory/mdb/optionlists/db-gpu.cfg
+# Set the absolute path to your Cactus dir:
+optionlist = /ddnA/project/sbrandt/carpetx/<USER>/Cactus/repos/cactusamrex/azure-pipelines/deep-bayou.cfg
 
-runscript = /work/eschnett/Cactus/simfactory/mdb/runscripts/db-gpu.run
+runscript = /home/flopezar/db-gpu.run
 
 envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
@@ -178,12 +183,20 @@ EOF
 
 ```
 
-Then compile using:
+Edit `sourcebasedir` and `basedir` in `simfactory/mdb/machines/db1.hpc.lsu.edu.ini`, replacing your user name in `<USER>`:
+
 ```
-./simfactory/bin/sim build --thornlist thornlists/carpetx-cuda.th
+sourcebasedir=/ddnA/project/sbrandt/carpetx/<USER>
+basedir=/ddnA/project/sbrandt/carpetx/<USER>/simulations
 ```
 
-You should only run inside the batch queue. Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
+Then compile using:
+```
+./simfactory/bin/sim build --thornlist thornlists/carpetx.th
+```
+
+To submit your run, use `simfactory submit`, or ask for an interactive sesion.
+For the latter, Deep Bayou uses slurm, so you can enter the batch queue as follows. See `sbrandt@cct.lsu.edu` to get an allocation or space on the `/project` folder.
 ```
 srun -A hpc_et_test2 -N 1 --pty bash
 ```
