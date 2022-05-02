@@ -159,15 +159,18 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following cfg files are setup for
 /ddnA/project/sbrandt/carpetx/$USER/Cactus/repos/cactusamrex/azure-pipelines/deep-bayou.cfg # recommended
 ```
 
-To use it, add these lines to your `simfactory/etc/defs.local.ini`, and set the absolute path the `optionlist` file replacing your user name in `<USER>`:
+To use it, *add* these lines to your `simfactory/etc/defs.local.ini`:
 ```
 [db1.hpc.lsu.edu]
 allocation =  hpc_et_test2
 
-# Set the absolute path to your Cactus dir:
-optionlist = /ddnA/project/sbrandt/carpetx/<USER>/Cactus/repos/cactusamrex/azure-pipelines/deep-bayou.cfg
+# Set the relative path to your option list from the Cactus dir:
+optionlist = repos/cactusamrex/azure-pipelines/deep-bayou.cfg
 
 runscript = /home/flopezar/db-gpu.run
+
+sourcebasedir = /ddnA/project/sbrandt/carpetx/@USER@
+basedir = /ddnA/project/sbrandt/carpetx/@USER@/simulations
 
 envsetup = <<EOF
 export SPACK_ROOT=/project/sbrandt/spack
@@ -175,19 +178,13 @@ source $SPACK_ROOT/share/spack/setup-env.sh
 eval `spack --config-scope /home/sbrandt/.spack load --sh mpich`
 eval `spack --config-scope /home/sbrandt/.spack load --sh yaml-cpp`
 EOF
-#ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
-# enabled-thorns = <<EOF
+
+# ExternalLibrariesCUDA is used only with branch rhaas/cuda, not with master
+#enabled-thorns = <<EOF
 # ExternalLibraries/CUDA
 # ExternalLibraries/RePrimAnd
 #EOF
 
-```
-
-Edit `sourcebasedir` and `basedir` in `simfactory/mdb/machines/db1.hpc.lsu.edu.ini`, replacing your user name in `<USER>`:
-
-```
-sourcebasedir=/ddnA/project/sbrandt/carpetx/<USER>
-basedir=/ddnA/project/sbrandt/carpetx/<USER>/simulations
 ```
 
 Then compile using:
