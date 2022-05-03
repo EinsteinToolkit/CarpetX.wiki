@@ -167,7 +167,7 @@ allocation =  hpc_et_test2
 # Set the relative path to your option list from the Cactus dir:
 optionlist = repos/cactusamrex/azure-pipelines/deep-bayou.cfg
 
-runscript = /home/flopezar/db-gpu.run
+runscript = /project/sbrandt/carpetx/flopezar/db-gpu.run
 
 sourcebasedir = /ddnA/project/sbrandt/carpetx/@USER@
 basedir = /ddnA/project/sbrandt/carpetx/@USER@/simulations
