@@ -25,6 +25,11 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * subcycling in time, likely using runge-kutta prolongation
     * allow flexibiliy of subcycling vs no subcycling on a per level case,  currently partially implemented
 
+# Workshop tasks
+
+* Get the image setup to run code [Steve]
+* Get the shocktube/KHI notebook working [Lorenzo]
+* Slides [Federico]
 
 # CarpetX desired feature list
 
