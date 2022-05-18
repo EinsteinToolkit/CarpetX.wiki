@@ -32,6 +32,17 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * Slides [Federico]
 * Fix AMR [Erik]
 
+# Workshop Timeline
+
+* 16/05 Create workshop branch (code freeze) with AMR
+* 16/05 Ready the KHI thorn for AsterX
+* 21/05 Final pre-compiled Cactus on K8
+* 21/05 Ready visualization of plots
+* 24/05 Copying pre-compiled Cactus for each user
+* 24/05 Presentation ready (common slides)
+* 26/05 Ready tutorial Jupyter notebook to be shared with participants
+* 07/06 Mock run with ~12
+
 # CarpetX desired feature list
 
 Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
