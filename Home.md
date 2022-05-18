@@ -30,6 +30,7 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * Get the image setup to run code [Steve]
 * Get the shocktube/KHI notebook working [Lorenzo]
 * Slides [Federico]
+* Fix AMR [Erik]
 
 # CarpetX desired feature list
 
