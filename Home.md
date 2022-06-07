@@ -47,12 +47,12 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 
 The authorative source of information is the [program](https://einsteintoolkit.github.io/et2022uidaho/program.html) page. 
 
-| title             | date    | start time | end time   | needs GPU |
-|-------------------|---------|------------|------------|-----------|
-| New user tutorial | June 13 | 2:05PM PDT | 3:50PM PDT | no        |
-| Thorn writing     | June 13 | 3:20PM PDT | 6:05PM PDT | no        |
-| Kuibit            | June 16 | 4:20PM PDT | 6:05PM PDT | no        |
-| GPus              | June 17 | 4:20PM PDT | 6:05PM PDT | yes       |
+| title             | date        | start time     | end time       | needs GPU |
+|-------------------|-------------|----------------|----------------|-----------|
+| New user tutorial | June 13     | 2:05PM PDT     | 3:50PM PDT     | no        |
+| ~~Thorn writing~~ | ~~June 13~~ | ~~3:20PM PDT~~ | ~~6:05PM PDT~~ | ~~no~~    |
+| Kuibit            | June 16     | 4:20PM PDT     | 6:05PM PDT     | no        |
+| GPus              | June 17     | 4:20PM PDT     | 6:05PM PDT     | yes       |
 
 # CarpetX desired feature list
 
