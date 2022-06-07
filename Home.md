@@ -43,6 +43,17 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * 26/05 Ready tutorial Jupyter notebook to be shared with participants
 * 07/06 Mock run with ~12
 
+## Workshop tutorial schedule
+
+The authorative source of information is the [program](https://einsteintoolkit.github.io/et2022uidaho/program.html) page. 
+
+| title             | date    | start time | end time   | needs GPU |
+|-------------------|---------|------------|------------|-----------|
+| New user tutorial | June 13 | 2:05PM PDT | 3:50PM PDT | no        |
+| Thorn writing     | June 13 | 3:20PM PDT | 6:05PM PDT | no        |
+| Kuibit            | June 16 | 4:20PM PDT | 6:05PM PDT | no        |
+| GPus              | June 17 | 4:20PM PDT | 6:05PM PDT | yes       |
+
 # CarpetX desired feature list
 
 Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
