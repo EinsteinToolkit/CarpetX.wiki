@@ -54,6 +54,12 @@ The authorative source of information is the [program](https://einsteintoolkit.g
 | Kuibit            | June 16     | 4:20PM PDT     | 6:05PM PDT     | no        |
 | GPus              | June 17     | 4:20PM PDT     | 6:05PM PDT     | yes       |
 
+## Workshop data preparation
+
+* repository with docker files etc is https://github.com/stevenrbrandt/carpetx-install which has a short README.md file
+* ask Steve to re-create the docker image and push to dockerhub
+* ask TBA to update zip files in nfs to make them available
+
 # CarpetX desired feature list
 
 Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
