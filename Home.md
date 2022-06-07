@@ -51,7 +51,7 @@ The authorative source of information is the [program](https://einsteintoolkit.g
 |-------------------|-------------|----------------|----------------|-----------|
 | New user tutorial | June 13     | 2:05PM PDT     | 3:50PM PDT     | no        |
 | ~~Thorn writing~~ | ~~June 13~~ | ~~3:20PM PDT~~ | ~~6:05PM PDT~~ | ~~no~~    |
-| Kuibit            | June 16     | 4:20PM PDT     | 6:05PM PDT     | no        |
+| ~~Kuibit~~        | ~~June 16~~ | ~~4:20PM PDT~~ | ~~6:05PM PDT~~ | ~~no~~    |
 | GPus              | June 17     | 4:20PM PDT     | 6:05PM PDT     | yes       |
 
 ## Workshop data preparation
