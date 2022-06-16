@@ -134,7 +134,7 @@ I plan to modify `simfactory` so that it can understand singularity sometime in 
 ```
 srun -A hpc_et_test2 -n 1 --pty singularity build -F /work/sbrandt/images/etworkshop.simg docker://stevenrbrandt/etworkshop
 ```
-Note that on unless the image (etworkshop.simg) is in the `singularity` group, you won't be able to run it. The reason for this is that the HPC administrators at LSU wish to limit who can create images.
+Note that the image (etworkshop.simg) must be in the `singularity` group if you are running on Deep Bayou, you won't be able to run it. The reason for this is that the HPC administrators at LSU wish to limit who can create images. Note also that on Deep Bayou, you can only access singularity through `slurm`.
 
 ## Build Cactus
 ```
@@ -142,12 +142,14 @@ export CACTUS_SING="srun -A hpc_et_test2 -p checkpt -N 1 --cpus-per-task 48 --nt
 bind /project/sbrandt --bind /etc/ssh/ssh_known_hosts --bind /work --bind /scratch /work/sbrandt/images/etworkshop.simg"
 $CACTUS_SING build -j10 $CACTUS_SIM --thornlist $CACTUS_THORNLIST --optionlist /usr/carpetx-spack/local-gpu.cfg
 ```
+Note that by default, your home directory is mounted into the Singularity image. The `--bind` option allows you to add other directories. The `--nv` option enables the nvidia drivers. If you run on a cpu, you don't need that (actually, you don't need it set to compile, but I think its easier to set CACTUS_SING for compiling and running). If you run on the cpu, use optionlist `/usr/carpetx-spack/local-cpu.cfg`
 ## Run Cactus
 Yes, this needs to go through `simfactory` eventually...
 ```
 $CACTUS_SING ./exe/cactus_sim-gpu parfile.par
 ```
-This works because `mpich` (and its cousins) have worked hard to be interoperable between various versions through `slurm` and `pmi2`.
+This works because `mpich` (and its cousins) have worked hard to be interoperable between various versions through `slurm` and `pmi2`. It's magic!
+
 # Deep Bayou
 
 Note: If debugging with nsys on Deep Bayou, please set and export the TMPDIR variable to something like /work/$USER/tmp. The nsys program generates lots of data and causes trouble for the /tmp file system.
