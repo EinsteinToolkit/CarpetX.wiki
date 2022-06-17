@@ -128,6 +128,16 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 ## The Short Way
 
+First, set your allocation in `./simfactory/etc/defs.local.ini`
+
+```
+[default]
+user            = sbrandt
+email           = sbrandt
+allocation      = hpc_et_test2
+sourcebasedir   = /ddnA/project/sbrandt/cactusamrex/@USER@
+```
+
 ### Build
 ```
 ./simfactory/bin/sim build sim-gpu --machine db-sing-nv --thornlist yourthorns.th
