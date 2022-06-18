@@ -124,9 +124,11 @@ Finally create a fresh configuration
 
 You will only have to pass the `--thornlist` and `--optionlist` options for the first build since simfactory makes copies of the files and stores them in the configuration.
 
-# Singularity (The 2022 ET Workshop in Moscow Idaho)
+# Deep Bayou
 
-## The Short Way
+## Singularity (The 2022 ET Workshop in Moscow Idaho)
+
+### The Short Way
 
 First, set your allocation in `./simfactory/etc/defs.local.ini`
 
@@ -138,43 +140,43 @@ allocation      = hpc_et_test2
 sourcebasedir   = /ddnA/project/sbrandt/cactusamrex/@USER@
 ```
 
-### Build
+#### Build
 ```
 ./simfactory/bin/sim build sim-gpu --machine db-sing-nv --thornlist yourthorns.th
 ```
-### Run
+#### Run
 ```
 ./simfactory/bin/sim create-submit testsing --procs=48 --ppn-used=48 --num-threa
 ds=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
 ```
 
-## The Long Way
+### The Long Way
 
 After watching Matt Anderson's talk at the 20222 ET Workshop, I realized that we can use the image from the workshop on any cluster that supports singularity. I tested that I can build and run with Singularity on Deep Bayou. These were my steps.
 
 I plan to modify `simfactory` so that it can understand singularity sometime in the near future.
 
-### Build the image
+#### Build the image
 ```
 srun -A hpc_et_test2 -n 1 --pty singularity build -F /work/sbrandt/images/etworkshop.simg docker://stevenrbrandt/etworkshop
 ```
 Note that the image (etworkshop.simg) must be in the `singularity` group if you are running on Deep Bayou, you won't be able to run it. The reason for this is that the HPC administrators at LSU wish to limit who can create images. Note also that on Deep Bayou, you can only access singularity through `slurm`.
 
-### Build Cactus
+#### Build Cactus
 ```
 export CACTUS_SING="srun -A hpc_et_test2 -p checkpt -N 1 --cpus-per-task 48 --ntasks-per-node 1 --pty singularity exec --nv --bind /var/spool --
 bind /project/sbrandt --bind /etc/ssh/ssh_known_hosts --bind /work --bind /scratch /work/sbrandt/images/etworkshop.simg"
 $CACTUS_SING build -j10 $CACTUS_SIM --thornlist $CACTUS_THORNLIST --optionlist /usr/carpetx-spack/local-gpu.cfg
 ```
 Note that by default, your home directory is mounted into the Singularity image. The `--bind` option allows you to add other directories. The `--nv` option enables the nvidia drivers. If you run on a cpu, you don't need that (actually, you don't need it set to compile, but I think its easier to set CACTUS_SING for compiling and running). If you run on the cpu, use optionlist `/usr/carpetx-spack/local-cpu.cfg`
-### Run Cactus
+#### Run Cactus
 Yes, this needs to go through `simfactory` eventually...
 ```
 $CACTUS_SING ./exe/cactus_sim-gpu parfile.par
 ```
 This works because `mpich` (and its cousins) have worked hard to be interoperable between various versions through `slurm` and `pmi2`. It's magic!
 
-# Deep Bayou
+## Bare metal
 
 Note: If debugging with nsys on Deep Bayou, please set and export the TMPDIR variable to something like /work/$USER/tmp. The nsys program generates lots of data and causes trouble for the /tmp file system.
 
