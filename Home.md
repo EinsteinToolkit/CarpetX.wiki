@@ -10,7 +10,7 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * [Wiki root for the hackathon](NERSC-GPU-Hackathon-2021)
 
 # ET 2022 UIdaho workshop
-* [Wigi root for the workshop](2022UIdaho-workshop)
+* [Wiki root for the workshop](2022UIdaho-workshop)
 
 # CarpetX ideas
 
