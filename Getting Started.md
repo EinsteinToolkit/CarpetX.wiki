@@ -23,9 +23,9 @@ These can be installed by hand by inspecting how this is done in the `azure-pipe
 Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
 
 ```
-curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2022_05/GetComponents
 chmod a+x GetComponents
-./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/d659fbcb2593ab4816040c3b0b16203bc3c22ffe/manifest/carpetx.th
+./GetComponents --root Cactus --parallel https://bitbucket.org/eschnett/cactusamrex/raw/b150bc2601943673dde4bd302ad51eafe35c54b5/manifest/carpetx.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
