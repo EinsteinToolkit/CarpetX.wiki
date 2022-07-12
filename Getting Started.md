@@ -20,6 +20,8 @@ CarpetX requires:
 
 These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and a thornlist.
 
+# A typical Ubuntu/Linux laptop or workstation
+
 Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
 
 ```
