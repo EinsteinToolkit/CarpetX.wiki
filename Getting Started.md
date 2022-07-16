@@ -27,7 +27,7 @@ Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2022_05/GetComponents
 chmod a+x GetComponents
-./GetComponents --root Cactus --parallel --no-shallow https://bitbucket.org/eschnett/cactusamrex/src/rhaas-thornlist/manifest/carpetx.th
+./GetComponents --root Cactus --parallel --no-shallow https://bitbucket.org/eschnett/cactusamrex/raw/rhaas-thornlist/manifest/carpetx.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
