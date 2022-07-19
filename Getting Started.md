@@ -163,7 +163,7 @@ allocation      = hpc_et_test2
 #Set the right variables with `YOUR_USERNAME` in `simfactory/mdb/machines/db-sing-nv.ini`:
 
 ```
-#sourcebasedir = /project/sbrandt/carpetx
+#sourcebasedir = /project/sbrandt/carpetx/@USER@
 #basedir = /project/sbrandt/carpetx/@USER@/simulations
 ```
 
