@@ -128,6 +128,55 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 # Deep Bayou
 
+## Singularity (The 2022 Workshop at NCSA)
+
+### The Short Way
+
+Avoid working on `/home` as it has limited storage. Instead, create your workspace with your user name at:
+
+```
+mkdir /ddnA/project/sbrandt/carpetx/$USER
+
+cd /ddnA/project/sbrandt/carpetx/$USER
+```
+
+Deep Bayou uses the thornlist in `azure-pipelines/carpetx.th`:
+
+```
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+chmod a+x GetComponents
+./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx.th
+
+cd Cactus
+./simfactory/bin/sim setup-silent
+```
+
+Set your user name, email, and allocation in `./simfactory/etc/defs.local.ini`
+
+```
+[default]
+user            = YOUR_USERNAME
+email           = YOUR_EMAIL
+allocation      = hpc_et_test2
+```
+
+#Set the right variables with `YOUR_USERNAME` in `simfactory/mdb/machines/db-sing-nv.ini`:
+
+```
+#sourcebasedir = /project/sbrandt/carpetx
+#basedir = /project/sbrandt/carpetx/@USER@/simulations
+```
+
+#### Build
+```
+./simfactory/bin/sim build sim-gpu --machine db-sing-nv --thornlist thornlists/carpetx.th
+```
+#### Run
+```
+./simfactory/bin/sim create-submit shocktube --procs=48 --ppn-used=48 --num-threa
+ds=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
+```
+
 ## Singularity (The 2022 ET Workshop in Moscow Idaho)
 
 ### The Short Way
