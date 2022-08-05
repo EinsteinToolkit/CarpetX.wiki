@@ -190,8 +190,7 @@ sourcebasedir   = /ddnA/project/sbrandt/cactusamrex/@USER@
 ```
 #### Run
 ```
-./simfactory/bin/sim create-submit testsing --procs=48 --ppn-used=48 --num-threa
-ds=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
+./simfactory/bin/sim create-submit testsing --procs=48 --ppn-used=48 --num-threads=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
 ```
 
 ### The Long Way
