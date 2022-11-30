@@ -18,6 +18,7 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 * ideas: use OpenMP tasking or similar to have a more task based
   scheduling
 * [work item ideas](work-items)
+* [virtual function on GPUs](virtual-functions-on-GPUs)
 
 # CarpetX implementation tasks
 
