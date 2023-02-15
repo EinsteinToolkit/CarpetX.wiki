@@ -18,11 +18,11 @@ CarpetX requires:
     * zlib
 * modern version of CMake for the external libraries
 
-These can be installed by hand by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and a thornlist.
+These can optionally be installed by hand to speed up compilation by inspecting how this is done in the `azure-pipelines/Dockerfile` file or using GetComponents and a thornlist.
 
 # A typical Ubuntu/Linux laptop or workstation
 
-Using a thornlist the steps **on a typical Ubuntu/Linux workstation** are:
+Using a thornlist the steps **on a typical Ubuntu/Linux workstation** with packages installed as [documented](https://github.com/nds-org/jupyter-et/blob/master/tutorial-server/notebooks/CactusTutorial.ipynb) are:
 
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2022_05/GetComponents
