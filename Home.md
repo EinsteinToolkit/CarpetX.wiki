@@ -1,6 +1,6 @@
 # Getting started
 
-* [Guide to getting started](Getting Started)
+* [Guide to getting started](Getting-Started)
 * [Partial list of supported compilers](CompilerCompatibility)
 
 # Con2Prim
