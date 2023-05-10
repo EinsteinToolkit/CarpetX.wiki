@@ -25,15 +25,15 @@ These can optionally be installed by hand to speed up compilation by inspecting 
 Using a thornlist the steps **on a typical Ubuntu/Linux workstation** with packages installed as [documented](https://github.com/nds-org/jupyter-et/blob/master/tutorial-server/notebooks/CactusTutorial.ipynb) are:
 
 ```
-curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2022_05/GetComponents
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents --root Cactus --parallel --no-shallow https://bitbucket.org/eschnett/cactusamrex/raw/rhaas-thornlist/manifest/carpetx.th
+./GetComponents --root Cactus --parallel --no-shallow https://github.com/eschnett/CarpetX/wiki/files/carpetx.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
 ```
 
-the edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to 
+then edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to 
 
 ```
 CXXFLAGS=-g -std=gnu++17
