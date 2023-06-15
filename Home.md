@@ -6,7 +6,7 @@
 # Con2Prim
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
-# Frontier Hackathon
+# 2023 Frontier Hackathon
 * [Wiki root for the hackathon](Frontier-Hackathon-2023)
 
 # ET 2023 RIT workshop
