@@ -1,4 +1,6 @@
-# Hackathon tasks
+# 2023 Frontier Hackathon
+
+The Hackathon is described [here](https://www.olcf.ornl.gov/frontier-hackathon-june-2023/).
 
 TODO: Add pointers to Hackathon web pages
 
