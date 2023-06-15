@@ -4,7 +4,7 @@ The Hackathon is described [here](https://www.olcf.ornl.gov/frontier-hackathon-j
 
 ## Timeline
 
-- Friday June 23, 13:00 to 14:00 EST: **Preparation session by OLCF. ** Not everybody needs to attend, but those not attending will need to catch up later.
+- Friday June 23, 13:00 to 14:00 EST: **Preparation session by OLCF.** Not everybody needs to attend, but those not attending will need to catch up later.
 - Wednesday June 28 - Friday June 30, 11:00 EST to 17:00 EST: **Workshop**.
 
 TODO: Set up brief meeting ahead of time to define expectations, tasks; also to help everyone get started compiling and running, and understand the machine
