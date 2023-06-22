@@ -41,7 +41,7 @@ Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschne
 
 In addition to using these settings, you need to use the `eschnett/crusher` branch of the flesh.
 
-## Compiling on Frontier
+## Compiling and running on Frontier
 
 Create ET folder in the home directory:
 ```
