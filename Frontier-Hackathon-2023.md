@@ -31,8 +31,7 @@ The Hackathon is described [here](https://www.olcf.ornl.gov/frontier-hackathon-j
 ### Slack Workspace
 Please join the Frontier Hackathon - June 2023 Slack workspace using the following link: https://join.slack.com/t/frontier-hack-2023-06/shared_invite/zt-1wwlh59sg-1XgbThZmmkTnxByejw0aoQ
 
-
-This is will be used as the global communication channel for the event. After joining the workspace, please search for and join your team’s channel.
+After joining the workspace, please search for and join the #team-asterx channel.
 
 
 ## Compiling and running on Crusher
