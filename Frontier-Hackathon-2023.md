@@ -79,6 +79,11 @@ sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=fronti
 ```
 #Note that openPMD is currently disabled in the build due to compilation errors
 
+Example command to create-submit a job via simfactory
+```
+sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=1 --num-threads=1 --ppn-used=1 --queue=batch --walltime 00:03:00
+```
+
 ## Quick links:
 
 Frontier User Guide: https://docs.olcf.ornl.gov/systems/frontier_user_guide.html
