@@ -55,7 +55,7 @@ chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx.th
 ```
 
-#Note that the above thornlist downloads flesh from the branch `eschnett/crusher`
+#Note that the above thornlist downloads flesh and CarpetX from the branch `eschnett/crusher`
 
 Simfactory files for Frontier are available in the folder:
 ```
@@ -76,7 +76,6 @@ Return to Cactus directory and compile using the following command:
 ```
 sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
 ```
-#Note that openPMD is currently disabled in the build due to compilation errors
 
 Example command to create-submit a job via simfactory
 ```
