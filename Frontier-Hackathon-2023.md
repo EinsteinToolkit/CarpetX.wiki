@@ -4,19 +4,84 @@ The Hackathon is described [here](https://www.olcf.ornl.gov/frontier-hackathon-j
 
 ## Timeline
 
-- Friday June 23, 13:00 to 14:00 EST: **Preparation session by OLCF.** Not everybody needs to attend, but those not attending will need to catch up later.
-- Wednesday June 28 - Friday June 30, 11:00 EST to 17:00 EST: **Workshop**.
+- Thursday June 22, 11:00 EST: Brief meeting to define expectations, tasks; also to help everyone get started compiling and running, and understand the machine.
 
-TODO: Set up brief meeting ahead of time to define expectations, tasks; also to help everyone get started compiling and running, and understand the machine
+> Zoom link [here](https://pitp.zoom.us/j/97529911074).
+
+- Friday June 23, 13:00 to 14:00 EST: **Preparation session by OLCF.** Not everybody needs to attend, but those not attending will need to catch up later.
+
+> Zoom link [here](https://www.zoomgov.com/j/1604413191?pwd=WnMvOXhVWjJHVER0WExCWU44UURHdz09).
+
+- Wednesday June 28 - Friday June 30, 11:00 EST to 17:00 EST: **Workshop**.
 
 ## CarpetX Participants
 
-TODO: Add list of participants of our team
+- Steve Brandt
+- Lorenzo Ennoggi
+- Roland Haas
+- Liwei Ji
+- Jay Kalinani
+- Lucas Timotheo Sanches 
+- Erik Schnetter
 
-TODO: Define communication channels (probably our Matrix room – something else, maybe an email list?)
+- John Holmen: OLCF POC
+- Weiqun Zhang: AMReX support
+
+## Communication channel:
+### Slack Workspace
+Please join the Frontier Hackathon - June 2023 Slack workspace using the following link: https://join.slack.com/t/frontier-hack-2023-06/shared_invite/zt-1wwlh59sg-1XgbThZmmkTnxByejw0aoQ
+
+
+This is will be used as the global communication channel for the event. After joining the workspace, please search for and join your team’s channel.
+
 
 ## Compiling and running on Crusher
 
 Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschnett/7aab9bd9f00cddd89b2bfac87ff1a1d2). (Erik is busy this week and doesn't have time to clean this up – these files should be moved into a proper repository, possibly Simfactory itself, after some testing by others.)
 
 In addition to using these settings, you need to use the `eschnett/crusher` branch of the flesh.
+
+## Compiling on Frontier
+
+Create ET folder in the home directory:
+```
+cd ~/
+mkdir ET
+cd ET
+```
+Download the code via the following commands:
+```
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
+chmod a+x GetComponents
+./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
+```
+Update the flesh:
+``` 
+cd Cactus/repos/flesh
+git checkout eschnett/crusher 
+```
+Simfactory files for Frontier are available in the folder:
+```
+Cactus/repos/AsterX/Docs/compile-notes/frontier
+```
+
+Copy `frontier.ini` to `Cactus/simfactory/mdb/machines/.` 
+
+Copy `frontier.cfg` to `Cactus/simfactory/mdb/optionlists/.`
+
+Copy `frontier.run` to `Cactus/simfactory/mdb/runscripts/.`
+
+Copy `frontier.sub` to `Cactus/simfactory/mdb/submitscripts/.`
+
+Copy `defs.local.ini` to `Cactus/simfactory/etc/.`, and edit user account details, source and base directory paths accordingly.
+
+Return to Cactus directory and compile using the following command:
+```
+sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
+```
+#Note that openPMD is currently disabled in the build due to compilation errors
+
+## Quick links:
+
+Frontier User Guide: https://docs.olcf.ornl.gov/systems/frontier_user_guide.html
+
