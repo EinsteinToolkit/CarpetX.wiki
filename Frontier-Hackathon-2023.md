@@ -55,9 +55,9 @@ curl -kLO https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/tho
 chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
 ```
+
 #Note that the above thornlist downloads flesh from the branch `eschnett/crusher`
 
-```
 Simfactory files for Frontier are available in the folder:
 ```
 Cactus/repos/AsterX/Docs/compile-notes/frontier
