@@ -51,14 +51,12 @@ cd ET
 ```
 Download the code via the following commands:
 ```
-curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
+curl -kLO https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx.th
 chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
 ```
-Update the flesh:
-``` 
-cd Cactus/repos/flesh
-git checkout eschnett/crusher 
+#Note that the above thornlist downloads flesh from the branch `eschnett/crusher`
+
 ```
 Simfactory files for Frontier are available in the folder:
 ```
