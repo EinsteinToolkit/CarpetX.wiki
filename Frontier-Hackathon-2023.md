@@ -82,6 +82,10 @@ Example command to create-submit a job via simfactory
 ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:01:00
 ```
 
+## Pre-workshop meeting notes
+
+* [Erik's notes](EriksNotes)
+
 ## Quick links
 
 - Frontier User Guide: https://docs.olcf.ornl.gov/systems/frontier_user_guide.html
