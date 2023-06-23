@@ -84,7 +84,7 @@ Example command to create-submit a job via simfactory
 
 ## Pre-workshop meeting notes
 
-* [Erik's notes](EriksNotes)
+* [Erik's notes](Erik's-Notes-from-the-Pre-Workshop-Meeting)
 
 ## Quick links
 
