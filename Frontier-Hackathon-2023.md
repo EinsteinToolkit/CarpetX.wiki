@@ -55,7 +55,7 @@ chmod a+x GetComponents
 ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx.th
 ```
 
-#Note that the above thornlist downloads flesh and CarpetX from the branch `eschnett/crusher`
+#Note that the above thornlist (located in `frontier` branch of AsterX repository) downloads flesh and CarpetX from the branch `eschnett/crusher`
 
 Simfactory files for Frontier are available in the folder:
 ```
