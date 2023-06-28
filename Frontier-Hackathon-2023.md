@@ -103,6 +103,6 @@ Jay
 ## To-do list
 
 - Compile newest version of AMReX (23.06)
-
+- Use `-munsafe-fp-atomics`
 
 ###
