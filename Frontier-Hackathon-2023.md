@@ -104,5 +104,6 @@ Jay
 
 - Compile newest version of AMReX (23.06)
 - Use `-munsafe-fp-atomics`
+- Test ROCm 5.2
 
 ###
