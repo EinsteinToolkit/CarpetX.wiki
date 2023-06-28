@@ -14,6 +14,8 @@ The Hackathon is described [here](https://www.olcf.ornl.gov/frontier-hackathon-j
 
 - Wednesday June 28 - Friday June 30, 11:00 EST to 17:00 EST: **Workshop**.
 
+> Zoom link [here](https://www.zoomgov.com/j/1610202520?pwd=V2dMMWs4QmZaMzVyU1YvOFYvQTYyZz09).
+
 ## CarpetX Participants
 
 - Steve Brandt
