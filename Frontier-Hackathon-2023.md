@@ -106,4 +106,15 @@ Jay
 - Use `-munsafe-fp-atomics`
 - Test ROCm 5.2
 
-###
+## HPCToolkit
+
+- Cheatsheet [here](https://gitlab.com/hpctoolkit/hpctoolkit/-/wikis/HPCToolkit-cheat-sheet)
+- Getting started on Frontier [here](https://docs.olcf.ornl.gov/systems/frontier_user_guide.html#getting-started-with-hpctoolkit) 
+- To output measurements, in the runscript, prefix the call to the executable with:
+```
+    hpcrun                                      \
+    -o hpctoolkit-measurements                  \
+    -e CPUTIME                                  \
+    -e gpu=amd                                  \
+    -t                                          \
+``
