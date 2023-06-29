@@ -121,3 +121,15 @@ Jay
     -e gpu=amd                                  \
     -t                                          \
 ```
+
+##Enable GPU-aware MPI
+
+Add to optionlist
+```
+MPI_LIB_DIRS = /opt/cray/pe/mpich/8.1.23/ofi/crayclang/10.0/lib /opt/cray/xpmem/2.5.2-2.4_3.45__gd0f7936.shasta/lib64 /opt/cray/pe/mpich/8.1.23/gtl/lib
+MPI_LIBS = mpi xpmem mpi_gtl_hsa
+```
+Path to AMReX library built with enabled GPU-aware MPI
+```
+/lustre/orion/csc308/world-shared/amrex-rocm5.3-gpumpi
+```
