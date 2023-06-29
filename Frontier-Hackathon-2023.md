@@ -79,11 +79,14 @@ Return to Cactus directory and compile using the following command:
 ./simfactory/bin/sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
 ```
 
-Example command to create-submit a job via simfactory
+Example command to create-submit a job for a shocktube test via simfactory
 ```
 ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:01:00
 ```
-
+For a magnetized TOV test evolving spacetime, example submit command via simfactory
+```
+./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid_frontier.par --config=<config_name> --machine=frontier --allocation=AST182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:03:00
+```
 ## Pre-workshop meeting notes
 
 * [Erik's notes](Erik's-Notes-from-the-Pre-Workshop-Meeting)
