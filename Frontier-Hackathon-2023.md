@@ -122,7 +122,7 @@ Jay
     -t                                          \
 ```
 
-##Enable GPU-aware MPI
+## Enable GPU-aware MPI
 
 Add to optionlist
 ```
