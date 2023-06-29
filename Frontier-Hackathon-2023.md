@@ -107,7 +107,7 @@ Jay
 
 - Compile newest version of AMReX (23.06)
 - Use `-munsafe-fp-atomics`
-- Test ROCm 5.2
+- ~~Test ROCm 5.2~~ Did not see any performance difference.
 
 ## HPCToolkit
 
