@@ -55,6 +55,15 @@ This will provide a minimal working version of CarpetX sufficient to get started
 
 If you are using a cluster then you will have to yourself make sure to use the correct option list etc.
 
+Run a test:
+
+```
+# or however many threads you would like to use
+OMP_NUM_THREADS=4 exe/cactus_sim repos/carpetx/WaveToyX/par/reflecting.par
+```
+
+which will run until `cctk_final_time=1.0`.
+
 ## CUDA support
 
 These steps are for **typical Ubuntu/Linux workstations** and assume the same setup as the preceding section.
