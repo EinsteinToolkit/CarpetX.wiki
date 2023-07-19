@@ -116,7 +116,7 @@ ExternalLibraries/Boost
 !URL      = https://github.com/eschnett/carpetx.git
 !REPO_PATH= $2
 !CHECKOUT = 
-CarpetX/ADMBase
+CarpetX/ADMBaseX
 CarpetX/Algo
 CarpetX/Arith
 CarpetX/CarpetX
@@ -124,7 +124,7 @@ CarpetX/Coordinates
 CarpetX/Derivs
 CarpetX/ErrorEstimator
 CarpetX/FluxWaveToyX
-CarpetX/HydroBase
+CarpetX/HydroBaseX
 CarpetX/Loop
 CarpetX/ODESolvers
 #DISABLED CarpetX/PDESolvers
@@ -137,7 +137,7 @@ CarpetX/TestODESolvers2
 CarpetX/TestOutput
 CarpetX/TestProlongate
 CarpetX/TestSymmetries
-CarpetX/TmunuBase
+CarpetX/TmunuBaseX
 CarpetX/WaveToyX
 
 # SpaceTimeX thorns
@@ -146,7 +146,7 @@ CarpetX/WaveToyX
 !URL      = https://github.com/lwji/spacetimex.git
 !REPO_PATH= $2
 !CHECKOUT = 
-SpacetimeX/AHFinder
+SpacetimeX/AHFinderX
 # SpacetimeX/BaikalX - broken
 SpacetimeX/BrillLindquist
 SpacetimeX/Cowling
