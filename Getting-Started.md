@@ -137,7 +137,7 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 # Deep Bayou
 
-## Singularity (The 2022 Workshop at NCSA)
+## Singularity
 
 ### The Short Way
 
@@ -166,7 +166,8 @@ Set your user name, email, and allocation in `./simfactory/etc/defs.local.ini`
 [default]
 user            = YOUR_USERNAME
 email           = YOUR_EMAIL
-allocation      = hpc_et_test2
+allocation      = hpc_et_test3
+sourcebasedir   = /ddnA/project/sbrandt/carpetx/$USER
 ```
 
 #### Build
@@ -176,29 +177,6 @@ allocation      = hpc_et_test2
 #### Run
 ```
 ./simfactory/bin/sim create-submit shocktube --procs=48 --ppn-used=48 --num-threads=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
-```
-
-## Singularity (The 2022 ET Workshop in Moscow Idaho)
-
-### The Short Way
-
-First, set your allocation in `./simfactory/etc/defs.local.ini`
-
-```
-[default]
-user            = sbrandt
-email           = sbrandt
-allocation      = hpc_et_test2
-sourcebasedir   = /ddnA/project/sbrandt/cactusamrex/@USER@
-```
-
-#### Build
-```
-./simfactory/bin/sim build sim-gpu --machine db-sing-nv --thornlist yourthorns.th
-```
-#### Run
-```
-./simfactory/bin/sim create-submit testsing --procs=48 --ppn-used=48 --num-threads=48 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
 ```
 
 ### The Long Way
