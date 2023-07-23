@@ -152,9 +152,9 @@ cd /ddnA/project/sbrandt/carpetx/$USER
 Deep Bayou uses the thornlist in `azure-pipelines/carpetx.th`:
 
 ```
-curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/ET_2021_05/GetComponents
+curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents https://bitbucket.org/eschnett/cactusamrex/raw/master/azure-pipelines/carpetx.th
+./GetComponents https://github.com/eschnett/CarpetX/wiki/files/carpetx.th
 
 cd Cactus
 ./simfactory/bin/sim setup-silent
