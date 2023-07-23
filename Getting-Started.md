@@ -149,7 +149,7 @@ mkdir /ddnA/project/sbrandt/carpetx/$USER
 cd /ddnA/project/sbrandt/carpetx/$USER
 ```
 
-Deep Bayou uses the thornlist in `azure-pipelines/carpetx.th`:
+Deep Bayou uses the thornlist in the CarpetX wiki Getting Started document:
 
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
