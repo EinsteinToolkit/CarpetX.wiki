@@ -176,7 +176,7 @@ sourcebasedir   = /ddnA/project/sbrandt/carpetx/$USER
 ```
 #### Run
 ```
-./simfactory/bin/sim create-submit shocktube --procs=1 --ppn-used=48 --num-threads=1 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
+./simfactory/bin/sim create-submit shocktube --procs=48 --ppn-used=48 --num-threads=1 --config sim-gpu --machine db-sing-nv --par repos/cactusamrex/AsterX/par/shocktube.par
 ```
 
 ### The Long Way
