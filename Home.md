@@ -2,7 +2,6 @@
 
 * [Guide to getting started](Getting-Started)
 * [Partial list of supported compilers](CompilerCompatibility)
-* [Writing Loops](WritingLoops)
 
 # Con2Prim
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
