@@ -2,6 +2,7 @@
 
 * [Guide to getting started](Getting-Started)
 * [Partial list of supported compilers](CompilerCompatibility)
+* [Writing Loops](WritingLoops)
 
 # Con2Prim
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
@@ -47,6 +48,7 @@ Science runs would be say a MHD driven supernova with tracer particles and a neu
 * some sort refluxing for fluid due to subcycling in time
 * some sort of monopole avoiding prolongation scheme for B
 * some sort of scheme that conserves magnetic flux at mesh refinement boundaries
+* support for 2D (prevent refinement in the Z-direction)
 * interpolators to get values of fields at particle locations
 * reduction operators for min, max, sum etc.
 * checkpoint and recovery
