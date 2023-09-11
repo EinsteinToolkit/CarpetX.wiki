@@ -17,6 +17,7 @@ These compilers are know to fail to compile the CPU version of CarpetX's thornli
 These compilers are known to compile the GPU version of CarpetX's thornlist:
 
 * nvcc 11.2
+* nvcc 11.6.1
 
 These compilers are known to not compile the GPU version of CarpetX's thornlist:
 
