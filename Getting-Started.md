@@ -243,7 +243,7 @@ Note that on Deep Bayou (db1.hpc.lsu.edu), the following cfg files are setup for
 To use it, *add* these lines to your `simfactory/etc/defs.local.ini`:
 ```
 [db1.hpc.lsu.edu]
-allocation =  hpc_et_test2
+allocation =  hpc_et_test3
 
 # Set the relative path to your option list from the Cactus dir:
 optionlist = repos/cactusamrex/azure-pipelines/deep-bayou.cfg
