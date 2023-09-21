@@ -11,6 +11,7 @@ These compilers are known to compile the CPU version of CarpetX's thornlist:
 These compilers are know to fail to compile the CPU version of CarpetX's thornlist:
 
 * Intel icpc 19, due to incomplete C++17 support and ICE
+* Intel icpc 19.1.3.304 20200925, on db1.hpc.lsu.edu using g++-9.3.0 STL due to incomplete C++17 support
 * GNU g++ 7, due to missing `tuple_size_v` and ICE
 * GNU g++ 10.3.0 as provided by Cray on NERSC's Perlmutter system (with an ICE when compiling std::chrono)
 
