@@ -40,9 +40,8 @@ After joining the workspace, please search for and join the #team-asterx channel
 
 Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschnett/7aab9bd9f00cddd89b2bfac87ff1a1d2). (Erik is busy this week and doesn't have time to clean this up – these files should be moved into a proper repository, possibly Simfactory itself, after some testing by others.)
 
-* In addition to using these settings, you need to use the `eschnett/crusher` branch of the **flesh**.
-
 * Create ET folder in the home directory:
+
   ```
   cd ~/
   mkdir ET
@@ -50,13 +49,18 @@ Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschne
   ```
 
 * Download the code via the following commands:
+
   ```
   curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
   chmod a+x GetComponents
   ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx_frontier.th
   ```
 
-* Simfactory files for Frontier are available in the folder: `Cactus/repos/AsterX/Docs/compile-notes/frontier`.
+  * Note that you need to use the `eschnett/crusher` branch of the **flesh** (the above thornlist already take count of this, but you still need to run the following command),
+
+    - you also need run `git merge master` locally to make it work with current version of `CarpetX`.
+
+* Simfactory files for Frontier are available in the folder: `Cactus/repos/AsterX/Docs/compile-notes/frontier`. (There is a [PR](https://bitbucket.org/simfactory/simfactory2/pull-requests/67) to simfactory)
 
   - Copy `frontier.ini` to `Cactus/simfactory/mdb/machines/.` 
 
@@ -69,16 +73,19 @@ Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschne
   - Copy `defs.local.ini` to `Cactus/simfactory/etc/.`, and edit user account details, source and base directory paths accordingly.
 
 * Return to Cactus directory and compile using the following command:
+
   ```
-  ./simfactory/bin/sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
+  ./simfactory/bin/sim build -j16 <config_name> --thornlist=./thornlists/asterx_frontier.th --machine=frontier
   ```
 
 * Example command to create-submit a job for a shocktube test via simfactory
+
   ```
   ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:01:00
   ```
 
 * For a magnetized TOV test evolving spacetime, example submit command via simfactory
+
   ```
   ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid_frontier.par --config=<config_name> --machine=frontier --allocation=AST182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:03:00
   ```
