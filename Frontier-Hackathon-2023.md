@@ -40,53 +40,49 @@ After joining the workspace, please search for and join the #team-asterx channel
 
 Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschnett/7aab9bd9f00cddd89b2bfac87ff1a1d2). (Erik is busy this week and doesn't have time to clean this up – these files should be moved into a proper repository, possibly Simfactory itself, after some testing by others.)
 
-In addition to using these settings, you need to use the `eschnett/crusher` branch of the flesh and CarpetX.
+* In addition to using these settings, you need to use the `eschnett/crusher` branch of the **flesh**.
 
-## Compiling and running on Frontier
+* Create ET folder in the home directory:
+  ```
+  cd ~/
+  mkdir ET
+  cd ET
+  ```
 
-Create ET folder in the home directory:
-```
-cd ~/
-mkdir ET
-cd ET
-```
-Download the code via the following commands:
-```
-curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
-chmod a+x GetComponents
-./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx.th
-```
+* Download the code via the following commands:
+  ```
+  curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
+  chmod a+x GetComponents
+  ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx_frontier.th
+  ```
 
-#Note that the above thornlist (located in `frontier` branch of AsterX repository) downloads flesh and CarpetX from the branch `eschnett/crusher`
+* Simfactory files for Frontier are available in the folder: `Cactus/repos/AsterX/Docs/compile-notes/frontier`.
 
-Simfactory files for Frontier are available in the folder:
-```
-Cactus/repos/AsterX/Docs/compile-notes/frontier
-```
+  - Copy `frontier.ini` to `Cactus/simfactory/mdb/machines/.` 
 
-Copy `frontier.ini` to `Cactus/simfactory/mdb/machines/.` 
+  - Copy `frontier.cfg` to `Cactus/simfactory/mdb/optionlists/.`
 
-Copy `frontier.cfg` to `Cactus/simfactory/mdb/optionlists/.`
+  - Copy `frontier.run` to `Cactus/simfactory/mdb/runscripts/.`
 
-Copy `frontier.run` to `Cactus/simfactory/mdb/runscripts/.`
+  - Copy `frontier.sub` to `Cactus/simfactory/mdb/submitscripts/.`
 
-Copy `frontier.sub` to `Cactus/simfactory/mdb/submitscripts/.`
+  - Copy `defs.local.ini` to `Cactus/simfactory/etc/.`, and edit user account details, source and base directory paths accordingly.
 
-Copy `defs.local.ini` to `Cactus/simfactory/etc/.`, and edit user account details, source and base directory paths accordingly.
+* Return to Cactus directory and compile using the following command:
+  ```
+  ./simfactory/bin/sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
+  ```
 
-Return to Cactus directory and compile using the following command:
-```
-./simfactory/bin/sim build -j16 <config_name> --thornlist=./thornlists/asterx.th --machine=frontier
-```
+* Example command to create-submit a job for a shocktube test via simfactory
+  ```
+  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:01:00
+  ```
 
-Example command to create-submit a job for a shocktube test via simfactory
-```
-./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=ast182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:01:00
-```
-For a magnetized TOV test evolving spacetime, example submit command via simfactory
-```
-./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid_frontier.par --config=<config_name> --machine=frontier --allocation=AST182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:03:00
-```
+* For a magnetized TOV test evolving spacetime, example submit command via simfactory
+  ```
+  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid_frontier.par --config=<config_name> --machine=frontier --allocation=AST182 --procs=64 --num-threads=1 --ppn-used=8 --queue=batch --walltime 00:03:00
+  ```
+
 ## Pre-workshop meeting notes
 
 * [Erik's notes](Erik's-Notes-from-the-Pre-Workshop-Meeting)
