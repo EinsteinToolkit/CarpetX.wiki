@@ -56,9 +56,11 @@ Erik's Simfactory settings for Crusher are [here](https://gist.github.com/eschne
   ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/frontier/Docs/thornlist/asterx_frontier.th
   ```
 
-  * Note that you need to use the `eschnett/crusher` branch of the **flesh** (the above thornlist already take count of this, but you still need to run the following command),
+  - Note that you need to use the `eschnett/crusher` branch of the **flesh** (the above thornlist already take count of this, but you still need to run the following command),
 
     - you also need run `git merge master` locally to make it work with current version of `CarpetX`.
+
+  - For `ExternalLibraries-ADIOS2`, we have to use commit `c1d6397` for the moment.
 
 * Simfactory files for Frontier are available in the folder: `Cactus/repos/AsterX/Docs/compile-notes/frontier`. (There is a [PR](https://bitbucket.org/simfactory/simfactory2/pull-requests/67) to simfactory)
 
