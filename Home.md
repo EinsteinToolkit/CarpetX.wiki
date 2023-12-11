@@ -2,6 +2,8 @@
 
 * [Guide to getting started](Getting-Started)
 * [Partial list of supported compilers](CompilerCompatibility)
+* [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
+* [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
 
 # Con2Prim
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
