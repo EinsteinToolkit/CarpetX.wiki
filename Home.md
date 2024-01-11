@@ -1,60 +1,67 @@
 # Getting started
 
-* [Guide to getting started](Getting-Started)
-* [Partial list of supported compilers](CompilerCompatibility)
-* [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
-* [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
+*   [Guide to getting started](Getting-Started)
+*   [Partial list of supported compilers](CompilerCompatibility)
+*   [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
+*   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
 
 # Con2Prim
+
 As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
 # 2023 Frontier Hackathon
-* [Wiki root for the hackathon](Frontier-Hackathon-2023)
+
+*   [Wiki root for the hackathon](Frontier-Hackathon-2023)
 
 # ET 2023 RIT workshop
-* [Wiki root for the workshop](2023RIT-workshop)
+
+*   [Wiki root for the workshop](2023RIT-workshop)
 
 # NERSC Hackathon
-* [Wiki root for the hackathon](NERSC-GPU-Hackathon-2021)
+
+*   [Wiki root for the hackathon](NERSC-GPU-Hackathon-2021)
 
 # ET 2022 UIdaho workshop
-* [Wiki root for the workshop](2022UIdaho-workshop)
+
+*   [Wiki root for the workshop](2022UIdaho-workshop)
 
 # CarpetX ideas
 
-* ideas: call scheduled functions with full MFab: done
-* ideas: use OpenMP tasking or similar to have a more task based
-  scheduling
-* [work item ideas](work-items)
-* [virtual function on GPUs](virtual-functions-on-GPUs)
+*   ideas: call scheduled functions with full MFab: done
+*   ideas: use OpenMP tasking or similar to have a more task based  
+    scheduling
+*   [work item ideas](work-items)
+*   [virtual function on GPUs](virtual-functions-on-GPUs)
 
 # CarpetX implementation tasks
 
-* vertex centered grid functions by default: done
-* test multi-node GPU support: done
-* checkpoint / restart
-* test a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time
-* subcycling in time, likely using runge-kutta prolongation
-    * allow flexibiliy of subcycling vs no subcycling on a per level case,  currently partially implemented
+*   vertex centered grid functions by default: done
+*   test multi-node GPU support: done
+*   checkpoint / restart: done
+*   test a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time
+*   subcycling in time, likely using runge-kutta prolongation
+    *   allow flexibiliy of subcycling vs no subcycling on a per level case, currently partially implemented
+    *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main
+    *   ET wiki with information: https://docs.einsteintoolkit.org/et-docs/Prolongation
 
 # CarpetX desired feature list
 
 Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
 
-* cell centered grid with AMR for fluid
-* vertex centered grid with AMR for metric
-* staggered grid for magnetic field
-* subcycling in time
-    * Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support)
-* some sort refluxing for fluid due to subcycling in time
-* some sort of monopole avoiding prolongation scheme for B
-* some sort of scheme that conserves magnetic flux at mesh refinement boundaries
-* support for 2D (prevent refinement in the Z-direction)
-* interpolators to get values of fields at particle locations
-* reduction operators for min, max, sum etc.
-* checkpoint and recovery
-* 3d output for visualization: done
-* GPU support
-    * for RHS calculation: done
-    * for AMR operators
-    * for everything else
+*   cell centered (volume averaged) grid with AMR for fluid: done 
+*   vertex centered (sampled) grid with AMR for metric: done
+*   staggered grid for magnetic field
+*   subcycling in time
+    *   Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support)
+*   some sort refluxing for fluid due to subcycling in time
+*   some sort of monopole avoiding prolongation scheme for B
+*   some sort of scheme that conserves magnetic flux at mesh refinement boundaries
+*   support for 2D (prevent refinement in the Z-direction)
+*   interpolators to get values of fields at particle locations: done
+*   reduction operators for min, max, sum etc.: done
+*   checkpoint and recovery: done
+*   3d output for visualization: done
+*   GPU support
+    *   for RHS calculation: done
+    *   for AMR operators: done
+    *   for everything else
