@@ -4,6 +4,7 @@
 *   [Partial list of supported compilers](CompilerCompatibility)
 *   [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
 *   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
+*   Join the [weekly phone call](https://pitp.zoom.us/j/93861697232) Wed 10am US Eastern Time.
 
 # Con2Prim
 
