@@ -67,17 +67,7 @@ When building AMReX, you need to decide whether CUDA is supported or not. If CUD
 
 This is mostly untested, so please update as you find things out.
 
-To support CUDA some changes are required, currently also a different branch of AMReX:
-
-```
-cd repos/cactusamrex
-git checkout rhaas/cuda
-cd ../../
-```
-
-This branch contains branches of the GPU using thorns in cactusamrex that build using `CUCC` instead of `CXX` when `AMREX_ENABLDE_GPU` is true. They rely on thorn `CUDA` (see below) to correctly link.
-
-Then make a copy of the generic option list used by simfactory:
+To support CUDA some changes are required. Make a copy of the generic option list used by simfactory:
 
 ```
 cp simfactory/mdb/optionlists/generic.cfg simfactory/mdb/optionlists/generic-cuda.cfg
@@ -91,6 +81,12 @@ First make sure to add to CPPFLAGS so that it includes:
 CPPFLAGS = -DSIMD_CPU
 ```
 
+and modify the language standard option in `CXXFLAGS` to be `c++17` and add `-D_GNU_SOURCE`:
+
+```
+CXXFLAGS = -g -std=c++17 -D_GNU_SOURCE
+```
+
 then add at the end:
 
 ```
@@ -101,26 +97,17 @@ CUCC_OPTIMISE_FLAGS=-O3 -fopenmp
 CUCC_PROFILE_FLAGS = -pg
 CUCC_WARN_FLAGS = -Wall
 CUCC_OPENMP_FLAGS = -fopenmp
+# not quite CUCCFLAGS since "-x cu" must no be used here
+LD = nvcc --compiler-bindir g++ -g -std=c++17 -D_GNU_SOURCE --expt-relaxed-constexpr --extended-lambda --forward-unknown-to-host-compiler --Werror cross-execution-space-call --Werror ext-lambda-captures-this --relocatable-device-code=true --objdir-as-tempdir
 
 DISABLE_INT16=yes
 DISABLE_REAL16=yes
 ```
-
-making sure to retain the previously applied change for `CXXFLAGS` and possibly
-`LIBS` (if using gcc-8):
+Finally add / change `LIBS` to include `nvToolsExt`:
 
 ```
-CXXFLAGS=-g -std=gnu++17
-LIBS = gfortran stdc++fs
+LIBS = gfortran nvToolsExt
 ```
-
-Then enable CUDA in the thornlist by adding
-
-```
-enabled-thorns = ExternalLibraries/CUDA
-```
-
-to the `[default]` section of `simfactory2/etc/defs.local.ini` (or the section named after your workstation). This thorn adjusts Cactus' link rules so that CUDA code is correctly linked.
 
 Finally create a fresh configuration
 
