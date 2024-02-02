@@ -33,16 +33,11 @@ cd Cactus
 ./simfactory/bin//sim setup-silent
 ```
 
-then edit the file `simfactory/mdb/optionlists/generic.cfg` and change `CXXFLAGS` to 
-
-```
-CXXFLAGS=-g -std=gnu++17
-```
-ie use C++17 instead of C++11. If using gcc 8 then you will also have to explicitly link against [-lstdc++fs](https://stackoverflow.com/a/53531186) by adding a line:
+If using gcc 8 then you will also have to explicitly link against [-lstdc++fs](https://stackoverflow.com/a/53531186) by adding a line:
 ```
 LIBS = gfortran stdc++fs
 ```
-to avoid link time errors.
+to `simfactory/mdb/optionlists/generic.cfg` to avoid link time errors.
 
 
 Then build:
