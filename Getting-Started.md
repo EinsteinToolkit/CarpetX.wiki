@@ -98,7 +98,8 @@ CUCC_PROFILE_FLAGS = -pg
 CUCC_WARN_FLAGS = -Wall
 CUCC_OPENMP_FLAGS = -fopenmp
 # subset CUCCFLAGS without "-x cu" (must no be used here) and options used only to compile code
-LD = nvcc --compiler-bindir g++ -g --forward-unknown-to-host-compiler --relocatable-device-code=true --objdir-as-tempdir
+# -fno-lto can avoid errors connected to fat binaries
+LD = nvcc --compiler-bindir g++ -g -fno-lto --forward-unknown-to-host-compiler --relocatable-device-code=true --objdir-as-tempdir
 
 DISABLE_INT16=yes
 DISABLE_REAL16=yes
