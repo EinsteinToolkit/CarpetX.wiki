@@ -6,25 +6,12 @@
 *   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
 *   Join the [weekly phone call](https://pitp.zoom.us/j/93861697232) Wed 10am US Eastern Time.
 
-# Con2Prim
+# Workshops and hackathons
 
-As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
-
-# 2023 Frontier Hackathon
-
-*   [Wiki root for the hackathon](Frontier-Hackathon-2023)
-
-# ET 2023 RIT workshop
-
-*   [Wiki root for the workshop](2023RIT-workshop)
-
-# NERSC Hackathon
-
-*   [Wiki root for the hackathon](NERSC-GPU-Hackathon-2021)
-
-# ET 2022 UIdaho workshop
-
-*   [Wiki root for the workshop](2022UIdaho-workshop)
+*   [2023 Frontier Hackathon](Frontier-Hackathon-2023)
+*   [2023 ET RIT workshop](2023RIT-workshop)
+*   [2022 NERSC Hackathon](NERSC-GPU-Hackathon-2021)
+*   [2022 ET UIdaho workshop](2022UIdaho-workshop)
 
 # CarpetX ideas
 
@@ -43,7 +30,8 @@ As a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to 
 *   subcycling in time, likely using runge-kutta prolongation
     *   allow flexibiliy of subcycling vs no subcycling on a per level case, currently partially implemented
     *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main
-    *   ET wiki with information: https://docs.einsteintoolkit.org/et-docs/Prolongation
+    *   ET wiki with information: [https://docs.einsteintoolkit.org/et-docs/Prolongation](https://docs.einsteintoolkit.org/et-docs/Prolongation)
+*   Con2Prim: as a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
 # CarpetX desired feature list
 
