@@ -13,6 +13,14 @@
 *   [2022 NERSC Hackathon](NERSC-GPU-Hackathon-2021)
 *   [2022 ET UIdaho workshop](2022UIdaho-workshop)
 
+# Presentations
+
+*   [2023 NewRadX introduction](NewRadX-Intro)
+*   [2022 ET US meeting at UIDaho](https://einsteintoolkit.github.io/et2022uidaho/lectures/29-Talk5/index.html)
+*   [2021 ET US meeting at UIllinois](https://einsteintoolkit.github.io/et2021uiuc/lectures/27-ErikSchnetter/index.html)
+*   [2021 ET User call](https://www.einsteintoolkit.org/seminars/2021_03_18/index.html)
+
+
 # CarpetX ideas
 
 *   ideas: call scheduled functions with full MFab: done
