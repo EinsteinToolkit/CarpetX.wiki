@@ -21,7 +21,6 @@
 *   [2021 ET US meeting at UIllinois](https://einsteintoolkit.github.io/et2021uiuc/lectures/27-ErikSchnetter/index.html)
 *   [2021 ET User call](https://www.einsteintoolkit.org/seminars/2021_03_18/index.html)
 
-
 # CarpetX ideas
 
 *   ideas: call scheduled functions with full MFab: done
@@ -40,6 +39,7 @@
     *   allow flexibiliy of subcycling vs no subcycling on a per level case, currently partially implemented
     *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main
     *   ET wiki with information: [https://docs.einsteintoolkit.org/et-docs/Prolongation](https://docs.einsteintoolkit.org/et-docs/Prolongation)
+    *   \[CarpetX prolongation and subcycling notes\](Subcycling)
 *   Con2Prim: as a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
 # CarpetX desired feature list
@@ -51,6 +51,7 @@ Science runs would be say a MHD driven supernova with tracer particles and a neu
 *   staggered grid for magnetic field
 *   subcycling in time
     *   Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support)
+    *   notes on the \[Einstein Toolkit wiki\](https://docs.einsteintoolkit.org/et-docs/Prolongation)
 *   some sort refluxing for fluid due to subcycling in time
 *   some sort of monopole avoiding prolongation scheme for B
 *   some sort of scheme that conserves magnetic flux at mesh refinement boundaries
