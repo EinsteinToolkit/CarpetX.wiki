@@ -1,0 +1,34 @@
+## Refinement level groups
+
+CarpetX collects refinement levels that can be acted one at a given moment in the simulation in a structure `active_levels` which is a an interval of refinement levels [min_level, max_level). During the EVOL timebin this set is constructed as all the refinement levels that are at the current time and share a common time refinement factor (indicated by the `subcylcing_level` member of `leveldata`).
+
+Which levels are considered active can change from timebin to timebin, for example some time bins (`CCTK_TERMINATE` for example) do not allow any access to data so no level is active, while other time bins (`CCTK_ANALYSIS`) may ignore the the `subcycling` state and group levels exclusively by time sine they do not involve any time stepping.
+
+## Evolution time step and communication pattern
+
+For the purpose of this discussion is is most convenient to think of all levels that share a time step size as a single group, basically some multi-patch system with only Cartesian patches. 
+
+Assume we have 3 groups of levels G0, G1, G2 that are all initially aligned in time and refined in time by factors of 2 and time step on G0 being Delta_t=1.0. There are 3 data movement operations to consider: interprocessors ghost zone exchange (IP), prolongation from coarse to fine (PR) and restriction from fine to coarse (RE). Additionally there are physical boundary conditions (BC)
+
+A full set of operations in the first two time steps for an RK4 scheme is then (parenthesis indicate *sources* of data):
+
+1. ODE step G0
+  1. compute Y1(G0), IP(Y1(G0)), BC(Y1(G0)), RE(Y1(G0))
+  2. compute Y2(G0), IP(Y2(G0)), BC(Y2(G0)), RE(Y1(G0))
+  3. compute Y3(G0), IP(Y3(G0)), BC(Y3(G0)), RE(Y1(G0))
+  4. compute Y4(G0), IP(Y4(G0)), BC(Y4(G0)), RE(Y1(G0))
+  5. update G0 time to t=1.0
+2. ODE step G1
+  1. compute Y1(G1), IP(Y1(G1)), PR(Y1(G0)), RE(Y1(G1))
+  2. compute Y2(G1), IP(Y2(G1)), BC(Y2(G0)), RE(Y2(G1))
+  3. compute Y3(G1), IP(Y3(G1)), BC(Y3(G0)), RE(Y3(G1))
+  4. compute Y4(G1), IP(Y4(G1)), BC(Y4(G0)), RE(Y4(G1))
+  5. update G1 time to t=0.5
+3. ODE step G2
+  1. compute Y1(G2), IP(Y1(G2)), PR(Y1(G1)), RE(Y1(G2))
+  2. compute Y2(G2), IP(Y2(G2)), BC(Y2(G1)), RE(Y2(G2))
+  3. compute Y3(G2), IP(Y3(G2)), BC(Y3(G1)), RE(Y3(G2))
+  4. compute Y4(G2), IP(Y4(G2)), BC(Y4(G1)), RE(Y4(G2))
+  5. update G2 time to t=0.25
+
+(WIP)
