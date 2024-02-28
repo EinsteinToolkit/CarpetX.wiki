@@ -13,22 +13,51 @@ Assume we have 3 groups of levels G0, G1, G2 that are all initially aligned in t
 A full set of operations in the first two time steps for an RK4 scheme is then (parenthesis indicate *sources* of data):
 
 1. ODE step G0
-  1. compute Y1(G0), IP(Y1(G0)), BC(Y1(G0)), RE(Y1(G0))
-  2. compute Y2(G0), IP(Y2(G0)), BC(Y2(G0)), RE(Y1(G0))
-  3. compute Y3(G0), IP(Y3(G0)), BC(Y3(G0)), RE(Y1(G0))
-  4. compute Y4(G0), IP(Y4(G0)), BC(Y4(G0)), RE(Y1(G0))
-  5. update G0 time to t=1.0
+    1. compute Y1(G0), IP(Y1(G0)), BC(Y1(G0)), RE(Y1(G0))
+    2. compute Y2(G0), IP(Y2(G0)), BC(Y2(G0)), RE(Y1(G0))
+    3. compute Y3(G0), IP(Y3(G0)), BC(Y3(G0)), RE(Y1(G0))
+    4. compute Y4(G0), IP(Y4(G0)), BC(Y4(G0)), RE(Y1(G0))
+    5. update G0 time to t=1.0
 2. ODE step G1
-  1. compute Y1(G1), IP(Y1(G1)), PR(Y1(G0)), RE(Y1(G1))
-  2. compute Y2(G1), IP(Y2(G1)), BC(Y2(G0)), RE(Y2(G1))
-  3. compute Y3(G1), IP(Y3(G1)), BC(Y3(G0)), RE(Y3(G1))
-  4. compute Y4(G1), IP(Y4(G1)), BC(Y4(G0)), RE(Y4(G1))
-  5. update G1 time to t=0.5
+    0. PR(Ys(G0))
+    1. compute Y1(G1), IP(Y1(G1)), PR(Y1(G1)), IT(Ys(G1)), RE(Y1(G1))
+    2. compute Y2(G1), IP(Y2(G1)), PR(Y2(G1)), IT(Ys(G1)), RE(Y2(G1))
+    3. compute Y3(G1), IP(Y3(G1)), PR(Y3(G1)), IT(Ys(G1)), RE(Y3(G1))
+    4. compute Y4(G1), IP(Y4(G1)), PR(Y4(G1)), IT(Ys(G1)), RE(Y4(G1))
+    5. update G1 time to t=0.5
 3. ODE step G2
-  1. compute Y1(G2), IP(Y1(G2)), PR(Y1(G1)), RE(Y1(G2))
-  2. compute Y2(G2), IP(Y2(G2)), BC(Y2(G1)), RE(Y2(G2))
-  3. compute Y3(G2), IP(Y3(G2)), BC(Y3(G1)), RE(Y3(G2))
-  4. compute Y4(G2), IP(Y4(G2)), BC(Y4(G1)), RE(Y4(G2))
-  5. update G2 time to t=0.25
-
-(WIP)
+    0. PR(Ys(G1))
+    1. compute Y1(G2), IP(Y1(G2)), PR(Y1(G2)), IT(Ys(G2)), RE(Y1(G2))
+    2. compute Y2(G2), IP(Y2(G2)), PR(Y2(G2)), IT(Ys(G2)), RE(Y2(G2))
+    3. compute Y3(G2), IP(Y3(G2)), PR(Y3(G2)), IT(Ys(G2)), RE(Y3(G2))
+    4. compute Y4(G2), IP(Y4(G2)), PR(Y4(G2)), IT(Ys(G2)), RE(Y4(G2))
+    5. update G2 time to t=0.25
+4. ODE step G2
+    1. compute Y1(G2), IP(Y1(G2)), PR(Y1(G2)), IT(Ys(G2)), RE(Y1(G2))
+    2. compute Y2(G2), IP(Y2(G2)), PR(Y2(G2)), IT(Ys(G2)), RE(Y2(G2))
+    3. compute Y3(G2), IP(Y3(G2)), PR(Y3(G2)), IT(Ys(G2)), RE(Y3(G2))
+    4. compute Y4(G2), IP(Y4(G2)), PR(Y4(G2)), IT(Ys(G2)), RE(Y4(G2))
+    5. update time G2 to 0.5
+5. RE(G2(t=0.5)) -> G1(t=0.5)
+6. ODE step G1
+    1. Y1(G1), IP(Y1(G1)), PR(Y1(G1)), IT(Ys(G1)), RE(Y1(G1))
+    2. Y2(G1), IP(Y2(G1)), PR(Y2(G1)), IT(Ys(G1)), RE(Y2(G1))
+    3. Y3(G1), IP(Y3(G1)), PR(Y3(G1)), IT(Ys(G1)), RE(Y3(G1))
+    4. Y4(G1), IP(Y4(G1)), PR(Y4(G1)), IT(Ys(G1)), RE(Y4(G1))
+    5. update time G1 to 1.0
+7. RE(G1(t=1.0)) -> G0(t=1.0)
+8. ODE step G2
+    0. PR(Ys(G1))
+    1. Y1(G2), IP(Y1(G2)), PR(Y1(G2)), IT(Ys(G2)), RE(Y1(G2))
+    2. Y2(G2), IP(Y2(G2)), PR(Y2(G2)), IT(Ys(G2)), RE(Y2(G2))
+    3. Y3(G2), IP(Y3(G2)), PR(Y3(G2)), IT(Ys(G2)), RE(Y3(G2))
+    4. Y4(G2), IP(Y4(G2)), PR(Y4(G2)), IT(Ys(G2)), RE(Y4(G2))
+    5. update time G2 to 0.75
+9. ODE step G2
+    1. Y1(G2), IP(Y1(G2)), PR(Y1(G2)), IT(Ys(G2)), RE(Y1(G2))
+    2. Y2(G2), IP(Y2(G2)), PR(Y2(G2)), IT(Ys(G2)), RE(Y2(G2))
+    3. Y3(G2), IP(Y3(G2)), PR(Y3(G2)), IT(Ys(G2)), RE(Y3(G2))
+    4. Y4(G2), IP(Y4(G2)), PR(Y4(G2)), IT(Ys(G2)), RE(Y4(G2))
+    5. update time G2 to 1.0
+10. RE(G2(t=1.0)) -> G1(t=1.0)
+11. RE(G1(t=1.0)) -> G0(t=1.0)
