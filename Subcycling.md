@@ -61,3 +61,19 @@ A full set of operations in the first two time steps for an RK4 scheme is then (
     5. update time G2 to 1.0
 10. RE(G2(t=1.0)) -> G1(t=1.0)
 11. RE(G1(t=1.0)) -> G0(t=1.0)
+
+## Analysis step and communication pattern
+
+The `ANALYSIS` timebin traditionally runs after the simulation has fully progressed to a given time, that is until after all restriction has happened. 
+
+So the traditional algorithm is much simpler:
+
+1. find all refinement levels at a given time, ignoring their subcycling marker and timestep size
+2. call all scheduled functions
+3. there is no communication, no prolongation, no restriction, no interprocessor ghost exchange
+
+This means in particular:
+
+1. one cannot compute derivatives (or any other stencil based operation) in `ANALYSIS`, this includes things like the Weyl scalars, all calculations must be local to a cell / vertex / face
+2. ordering of refinement levels is irrelevant
+3. in the same Cactus iteration a scheduled function may be called on different refinement levels in `EVOL` than in `ANALYSIS`.
