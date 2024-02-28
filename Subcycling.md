@@ -8,7 +8,7 @@ Which levels are considered active can change from timebin to timebin, for examp
 
 For the purpose of this discussion is is most convenient to think of all levels that share a time step size as a single group, basically some multi-patch system with only Cartesian patches. 
 
-Assume we have 3 groups of levels G0, G1, G2 that are all initially aligned in time and refined in time by factors of 2 and time step on G0 being Delta_t=1.0. There are 3 data movement operations to consider: interprocessors ghost zone exchange (IP), prolongation from coarse to fine (PR) and restriction from fine to coarse (RE). Additionally there are physical boundary conditions (BC)
+Assume we have 3 groups of levels G0, G1, G2 that are all initially aligned in time and refined in time by factors of 2 and time step on G0 being Delta_t=1.0. There are 3 data movement operations to consider: interprocessors ghost zone exchange (IP), spatial prolongation from coarse to fine (PR), interpolation in time using the prolongated RK values (IT) and restriction from fine to coarse (RE). Additionally there are physical boundary conditions (BC)
 
 A full set of operations in the first two time steps for an RK4 scheme is then (parenthesis indicate *sources* of data):
 
