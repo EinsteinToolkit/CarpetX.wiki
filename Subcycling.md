@@ -77,3 +77,12 @@ This means in particular:
 1. one cannot compute derivatives (or any other stencil based operation) in `ANALYSIS`, this includes things like the Weyl scalars, all calculations must be local to a cell / vertex / face
 2. ordering of refinement levels is irrelevant
 3. in the same Cactus iteration a scheduled function may be called on different refinement levels in `EVOL` than in `ANALYSIS`.
+
+## Tasks
+
+- [ ] verify and possible correct how `active_levels` is used
+- [ ] verify that SYNC happen in the manner expected (once per group)
+- [ ] add restrict outside of ODESolver step
+  - [ ] design correct condition for this restrict
+- [ ] add interpolation in time for interpolator
+  - [ ] possibly support using RK coeffs for this interpolation -> requires tight coupling between interpolator (driver) and time stepper
