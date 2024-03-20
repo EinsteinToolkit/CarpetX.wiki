@@ -83,8 +83,8 @@ This means in particular:
 We will meet Mondays 9am US Central (Chicago) time via [Zoom](https://rit.zoom.us/j/96951541871?pwd=VVVWRmw4bGlFV2pGbjBuYWdSVkN4QT09) for a work meeting.
 
 - [ ] verify and possible correct how `active_levels` is used
-- [ ] verify that SYNC happen in the manner expected (once per group)
-- [ ] add restrict outside of ODESolver step
-  - [ ] design correct condition for this restrict
+- [x] verify that SYNC happen in the manner expected (once per group)
+- [x] add restrict outside of ODESolver step
+  - [x] design correct condition for this restrict
 - [ ] add interpolation in time for interpolator
   - [ ] possibly support using RK coeffs for this interpolation -> requires tight coupling between interpolator (driver) and time stepper
