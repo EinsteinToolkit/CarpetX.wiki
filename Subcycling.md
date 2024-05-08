@@ -82,7 +82,7 @@ This means in particular:
 
 We will meet Mondays 9am US Central (Chicago) time via [Zoom](https://rit.zoom.us/j/96951541871?pwd=VVVWRmw4bGlFV2pGbjBuYWdSVkN4QT09) for a work meeting.
 
-- [ ] verify and possible correct how `active_levels` is used
+- [x] verify and possible correct how `active_levels` is used
 - [x] verify that SYNC happen in the manner expected (once per group)
 - [x] add restrict outside of ODESolver step
   - [x] design correct condition for this restrict
