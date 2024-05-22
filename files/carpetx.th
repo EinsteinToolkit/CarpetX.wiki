@@ -113,7 +113,7 @@ ExternalLibraries/Boost
 # CarpetX thorns
 !TARGET   = $ARR
 !TYPE     = git
-!URL      = https://github.com/eschnett/carpetx.git
+!URL      = https://github.com/EinsteinToolkit/carpetx.git
 !REPO_PATH= $2
 !CHECKOUT = 
 CarpetX/ADMBaseX
@@ -143,7 +143,7 @@ CarpetX/WaveToyX
 # SpaceTimeX thorns
 !TARGET   = $ARR
 !TYPE     = git
-!URL      = https://github.com/lwji/spacetimex.git
+!URL      = https://github.com/EinsteinToolkit/spacetimex.git
 !REPO_PATH= $2
 !CHECKOUT = 
 SpacetimeX/AHFinderX
