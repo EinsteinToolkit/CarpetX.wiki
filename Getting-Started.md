@@ -27,7 +27,7 @@ Using a thornlist the steps **on a typical Ubuntu/Linux workstation** with packa
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents --root Cactus --parallel --no-shallow https://github.com/eschnett/CarpetX/wiki/files/carpetx.th
+./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
@@ -120,10 +120,6 @@ You will only have to pass the `--thornlist` and `--optionlist` options for the 
 
 # Deep Bayou
 
-## Singularity
-
-### The Short Way
-
 Avoid working on `/home` as it has limited storage. Instead, create your workspace with your user name at:
 
 ```
@@ -137,7 +133,7 @@ Deep Bayou uses the thornlist in the CarpetX wiki Getting Started document:
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents https://github.com/eschnett/CarpetX/wiki/files/carpetx.th
+./GetComponents https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
 
 cd Cactus
 ./simfactory/bin/sim setup-silent
