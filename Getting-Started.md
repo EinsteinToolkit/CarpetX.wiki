@@ -147,7 +147,7 @@ user            = YOUR_USERNAME
 email           = YOUR_EMAIL
 
 [db1.hpc.lsu.edu]
-allocation      = hpc_et_test3
+allocation      = hpc_et_test4
 sourcebasedir   = /ddnA/project/sbrandt/carpetx/@USER@
 ```
 
