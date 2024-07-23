@@ -145,13 +145,15 @@ Set your user name, email, and allocation in `./simfactory/etc/defs.local.ini`
 [default]
 user            = YOUR_USERNAME
 email           = YOUR_EMAIL
+
+[db1.hpc.lsu.edu]
 allocation      = hpc_et_test3
-sourcebasedir   = /ddnA/project/sbrandt/carpetx/$USER
+sourcebasedir   = /ddnA/project/sbrandt/carpetx/@USER@
 ```
 
 #### Build
 ```
-./simfactory/bin/sim build sim-gpu --thornlist thornlists/carpetx.th
+./simfactory/bin/sim build sim-gpu --thornlist thornlists/asterx.th
 ```
 #### Run
 ```
