@@ -157,7 +157,7 @@ sourcebasedir   = /ddnA/project/sbrandt/carpetx/@USER@
 ```
 #### Run
 ```
-./simfactory/bin/sim create-submit shocktube --procs=48 --ppn-used=48 --num-threads=24 --config sim-gpu --par repos/cactusamrex/AsterX/par/shocktube.par
+./simfactory/bin/sim create-submit shocktube --procs=48 --ppn-used=48 --num-threads=24 --config sim-gpu --par repos/AsterX/AsterX/par/Balsara1_shocktube_xdir.par
 ```
 
 ## Bare metal
