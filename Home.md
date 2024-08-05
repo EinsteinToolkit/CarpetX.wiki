@@ -9,6 +9,7 @@
 
 # Workshops and hackathons
 
+*   [2024 NERSC Open Hackathon](NERSC-Open-Hackathon-2024)
 *   [2023 Frontier Hackathon](Frontier-Hackathon-2023)
 *   [2023 ET RIT workshop](2023RIT-workshop)
 *   [2022 ET UIdaho workshop](2022UIdaho-workshop)
