@@ -11,8 +11,8 @@
 
 *   [2023 Frontier Hackathon](Frontier-Hackathon-2023)
 *   [2023 ET RIT workshop](2023RIT-workshop)
-*   [2022 NERSC Hackathon](NERSC-GPU-Hackathon-2021)
 *   [2022 ET UIdaho workshop](2022UIdaho-workshop)
+*   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
 # Presentations
 
