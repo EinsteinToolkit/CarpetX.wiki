@@ -91,6 +91,18 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
   ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:10:00
   ```
 
+### CUDA aware MPI
+
+Old Perlmutter presentations say that to use CUDA-aware MPI which should show up as `libmpi_gtl_cuda.so.0` in `ldd` output. This is said to require loading the correct `craype-accell-` module:
+
+> To build with CUDA-awareness, load the relevant craype-accel-* module before linking. (For Perlmutter, this is craype-accel-nvidia80)
+
+At runtime one should then
+
+```
+export MPICH_GPU_SUPPORT_ENABLED=1
+```
+
 ### Build system notes (mostly for mentors)
 
 The build system ultimately uses just `make` but with some auto-generated code (which is not in the performance critical path). Environment modules being loaded are those in the `envsetup` entry in the file `simfactory/mdb/machines/perlmutter-p1.ini`. Compilers and other options are in `simfactory/mdb/optionlists/perlmutter-p1.cfg`. SLURM script is in `simfactory/mdb/submitscript/perlmutter-p1.sub` and it runs the actual code as a bash script in `simfactory/mdb/runscripts/perlmutter-p1.run`.
