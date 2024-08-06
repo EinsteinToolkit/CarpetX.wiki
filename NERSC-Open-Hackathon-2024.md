@@ -53,6 +53,12 @@ After joining the workspace, please search for and join the #team-asterx channel
 
 ## Compiling and running on Perlmutter
 
+If you have used Perlmutter in the past and created a `~/.hostname` file, please delete it as it is no longer required and can confuse things:
+
+```
+rm -f ~/.hostname
+```
+
 * Create ET folder in the home directory:
 
   ```
