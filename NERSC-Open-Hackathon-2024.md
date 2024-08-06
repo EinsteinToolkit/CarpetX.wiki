@@ -66,21 +66,12 @@ After joining the workspace, please search for and join the #team-asterx channel
   ```
   curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
   chmod a+x GetComponents
-  ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/perlmutter/Docs/thornlist/asterx.th
+  ./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
   ```
 
 
-* Simfactory files for Frontier are available in the folder: `Cactus/repos/AsterX/Docs/compile-notes/perlmutter`.
-
-  - Copy `perlmutter-p1.ini` to `Cactus/simfactory/mdb/machines/.` 
-
-  - Copy `perlmutter-p1.cfg` to `Cactus/simfactory/mdb/optionlists/.`
-
-  - Copy `perlmutter-p1.run` to `Cactus/simfactory/mdb/runscripts/.`
-
-  - Copy `perlmutter-p1.sub` to `Cactus/simfactory/mdb/submitscripts/.`
-
-  - Copy `defs.local.ini` to `Cactus/simfactory/etc/.`, and edit user account details, source and base directory paths accordingly.
+* Add a `defs.local.ini` file in `Cactus/simfactory/etc/.`, with details on user account details, source and base directory paths. 
+See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-notes/frontier/defs.local.ini
 
 * Return to Cactus directory and compile using the following command:
 
@@ -91,13 +82,13 @@ After joining the workspace, please search for and join the #team-asterx channel
 * Example command to create-submit a job for a shocktube test via simfactory
 
   ```
-  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=frontier --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --queue=batch --walltime 00:01:00
+  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=perlmutter-p1 --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:01:00
   ```
 
 * For a magnetized TOV test evolving spacetime, example submit command via simfactory
 
   ```
-  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --machine=frontier --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --queue=batch --walltime 00:03:00
+  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --machine=perlmutter-p1 --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:03:00
   ```
 
 ## Quick links
