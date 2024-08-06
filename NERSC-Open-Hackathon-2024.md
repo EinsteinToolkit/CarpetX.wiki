@@ -21,13 +21,13 @@ https://docs.nersc.gov/connect/
 
 - NERSC Open Hackathon Day 0 - Team/Mentor Meeting 10:30 AM PT:August 06, 2024
 
-- NERSC Open Hackathon Day 1:August 13, 2024
+- NERSC Open Hackathon Day 1:August 13, 2024, 9:00AM - 5:00PM PT
 
-- NERSC Open Hackathon Day 2:August 20, 2024
+- NERSC Open Hackathon Day 2:August 20, 2024, 9:00AM - 5:00PM PT
 
-- NERSC Open Hackathon Day 3:August 21, 2024
+- NERSC Open Hackathon Day 3:August 21, 2024, 9:00AM - 5:00PM PT
 
-- NERSC Open Hackathon Day 4:August 22, 2024
+- NERSC Open Hackathon Day 4:August 22, 2024, 9:00AM - 5:00PM PT
 
 ## AsterX Participants
 
@@ -90,6 +90,36 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
   ```
   ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --machine=perlmutter-p1 --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:10:00
   ```
+
+### Build system notes (mostly for mentors)
+
+The build system ultimately uses just `make` but with some auto-generated code (which is not in the performance critical path). Environment modules being loaded are those in the `envsetup` entry in the file `simfactory/mdb/machines/perlmutter-p1.ini`. Compilers and other options are in `simfactory/mdb/optionlists/perlmutter-p1.cfg`. SLURM script is in `simfactory/mdb/submitscript/perlmutter-p1.sub` and it runs the actual code as a bash script in `simfactory/mdb/runscripts/perlmutter-p1.run`.
+
+Changing compile time options is achieve by (one way) editing `simfactory/mdb/optionlists/perlmutter-p1.cfg` then running
+
+```
+./simfactory/bin/sim build -j32 <config_name> --thornlist=./thornlists/asterx.th --machine=perlmutter-p1 --reconfig  --optionlist perlmutter-p1.cfg
+```
+
+For a more traditional build process (without the extra "simfactory" layer) one can also manually load the modules listed in the `envsetup` key. Then use
+
+```
+make foo-config options=simfactory/mdb/optionlists/perlmutter-p1.cfg
+
+make -j32 foo
+```
+
+to build configuration `foo` in `exe/cactus_foo`. Editing options requires re-running the `-config` step.
+
+Helpful make targets are `make foo-clean` and `make foo-realclean`, as well as `make foo-build BUILDLIST=<Thorn>` where thorn could be eg `AsterX` which builds only that one module (eg for testing compiler options).
+
+Set
+
+```
+export VERBOSE=yes
+```
+
+to see the exact commands make executes.
 
 ## Quick links
 
