@@ -76,19 +76,19 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
 * Return to Cactus directory and compile using the following command:
 
   ```
-  ./simfactory/bin/sim build -j32 <config_name> --thornlist=./thornlists/asterx.th --machine=perlmutter-p1
+  ./simfactory/bin/sim build -j32 <config_name> --thornlist=./thornlists/asterx.th
   ```
 
 * Example command to create-submit a job for a shocktube test via simfactory
 
   ```
-  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --machine=perlmutter-p1 --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:05:00
+  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:05:00
   ```
 
 * For a magnetized TOV test evolving spacetime, example submit command via simfactory
 
   ```
-  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --machine=perlmutter-p1 --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:10:00
+  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:10:00
   ```
 
 ### Build system notes (mostly for mentors)
@@ -98,7 +98,7 @@ The build system ultimately uses just `make` but with some auto-generated code (
 Changing compile time options is achieve by (one way) editing `simfactory/mdb/optionlists/perlmutter-p1.cfg` then running
 
 ```
-./simfactory/bin/sim build -j32 <config_name> --thornlist=./thornlists/asterx.th --machine=perlmutter-p1 --reconfig  --optionlist perlmutter-p1.cfg
+./simfactory/bin/sim build -j32 <config_name> --thornlist=./thornlists/asterx.th --reconfig  --optionlist perlmutter-p1.cfg
 ```
 
 For a more traditional build process (without the extra "simfactory" layer) one can also manually load the modules listed in the `envsetup` key. Then use
