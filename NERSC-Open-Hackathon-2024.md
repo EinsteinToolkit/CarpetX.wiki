@@ -143,6 +143,18 @@ to see the exact commands make executes.
 
 - AsterX Team introduction slides [here](https://docs.google.com/presentation/d/1Zy4hhFoBWTCQSKo5bgdlUE4DoOB1Z3hcCdF9VhEb6PA/edit?usp=sharing)
 
+## Profiling using NVIDIA Nsight Systems:
+
+- To generate the profile reports, the Perlmutter `RunScript` (located at Cactus/simfactory/mdb/runscripts/perlmutter-p1.run) needs to be modified, before submitting the job. Within the runscript, one can add the option `nsys profile --stats=true` before the executable name. 
+For example, the modified command will look like:
+```
+srun nsys profile --stats=true @EXECUTABLE@ -L 3 @PARFILE@
+```
+
+- Once the report files (ending with extensions `.nsys-rep` and `.sqlite`) are generated in the simulation folder, they could be copied to the local workstation, and loaded onto the NVIDIA Nsights system software.
+
+- Link to download the software: https://developer.nvidia.com/nsight-systems/get-started
+
 ## Tasks 
 
 
