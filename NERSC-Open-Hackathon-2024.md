@@ -88,13 +88,13 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
 * Example command to create-submit a job for a shocktube test via simfactory
 
   ```
-  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --allocation=m3374_g --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:05:00
+  ./simfactory/bin/sim submit B1 --parfile=./arrangements/AsterX/AsterX/test/Balsara1_shocktube.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:05:00 --machine=perlmutter-p1
   ```
 
 * For a magnetized TOV test evolving spacetime, example submit command via simfactory
 
   ```
-  ./simfactory/bin/sim submit magTOV_Cowling_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_Cowling_unigrid.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:5:00
+  ./simfactory/bin/sim submit magTOV_Cowling_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_Cowling_unigrid.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:5:00 --machine=perlmutter-p1
   ```
 
 ### CUDA aware MPI
