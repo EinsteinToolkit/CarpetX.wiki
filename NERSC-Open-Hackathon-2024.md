@@ -94,7 +94,7 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
 * For a magnetized TOV test evolving spacetime, example submit command via simfactory
 
   ```
-  ./simfactory/bin/sim submit magTOV_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_unigrid.par --config=<config_name> --allocation=m3374 --procs=4 --num-threads=1 --ppn-used=4 --walltime 00:10:00
+  ./simfactory/bin/sim submit magTOV_Cowling_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_Cowling_unigrid.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:5:00
   ```
 
 ### CUDA aware MPI
