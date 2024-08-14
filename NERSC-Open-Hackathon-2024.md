@@ -139,6 +139,86 @@ export VERBOSE=yes
 
 to see the exact commands make executes.
 
+### Submitting without Simfactory
+
+The actual code is not dependent on Simfactory and many groups use it without. One can use bits and pieces from Simfactory to craft a "regular" SLURM script and `srun` invocation.
+
+```
+#! /bin/bash
+#SBATCH -A ntrain4_g
+#SBATCH -C gpu
+#SBATCH -p regular
+#SBATCH -t 0:05:00
+#SBATCH -N 1 -n 1 -c 1
+#SBATCH --ntasks-per-node 1
+#SBATCH --gpus-per-task 1
+#SBATCH --gpu-bind=map_gpu:0,1,2,3
+#SBATCH
+#SBATCH -J foo-01-0000
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=rhaas@ncsa.illinois.edu
+#SBATCH -o /pscratch/sd/r/rhaas/simulations/foo-01/foo-01.out
+#SBATCH -e /pscratch/sd/r/rhaas/simulations/foo-01/foo-01.err
+
+# "SubmitScript" above
+
+# modules from perlmutter-p1.ini file's envsetup line
+# cmake >= 3.19 causes issues with ADIOS2 (bad HDF5 version detection in system cmake)
+module unload PrgEnv-nvidia
+module unload PrgEnv-intel
+module unload PrgEnv-cray
+module unload PrgEnv-gnu
+module unload gcc
+module unload intel
+module unload nvc
+module unload cudatoolkit
+module load PrgEnv-gnu/8.5.0 &&
+module load gcc/11.2.0 &&
+module load cray-libsci/23.02.1.1 &&
+module load cray-mpich/8.1.25 &&
+module load cudatoolkit/11.7 &&
+module load cray-hdf5-parallel/1.12.2.3 &&
+module load cray-fftw/3.3.10.6 &&
+module load papi/7.0.1.2 &&
+module load cmake/3.22.0
+
+
+# "RunScript" content
+echo "Preparing:"
+set -x                          # Output commands
+set -e                          # Abort on errors
+
+cd /pscratch/sd/r/rhaas/simulations/foo-01
+
+module list
+
+echo "Checking:"
+pwd
+hostname
+date
+# TODO: This does not work
+cat ${PBS_NODES} > NODES
+
+echo "Environment:"
+export CACTUS_NUM_PROCS=1
+export CACTUS_NUM_THREADS=1
+export GMON_OUT_PREFIX=gmon.out
+export OMP_NUM_THREADS=1
+export OMP_PLACES=cores # TODO: maybe use threads when smt is used?
+export SLURM_CPU_BIND="cores"
+env | sort > ENVIRONMENT
+
+echo "Starting:"
+export CACTUS_STARTTIME=$(date +%s)
+srun /pscratch/sd/r/rhaas/AsterX/exe/cactus_sim -L 3 /pscratch/sd/r/rhaas/AsterX/arrangements/AsterX/AsterX/par/magTOV_Cowling_unigrid.par
+echo "Stopping:"
+date
+
+echo "Done."
+```
+
+This let's one more easily play with options and adding bits to the command line. Submit as usual using `sbatch foo-01.sbatch` or so. Note that it has all paths to input decks and output directories hard-coded as absolute paths (look for `/pscratch/sd/r/rhaas/`) including the path to the executable.
+
 ## Quick links
 
 - AsterX Team introduction slides [here](https://docs.google.com/presentation/d/1Zy4hhFoBWTCQSKo5bgdlUE4DoOB1Z3hcCdF9VhEb6PA/edit?usp=sharing)
