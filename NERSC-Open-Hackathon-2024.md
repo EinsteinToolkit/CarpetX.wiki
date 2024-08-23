@@ -97,43 +97,6 @@ See, for example: https://github.com/jaykalinani/AsterX/blob/main/Docs/compile-n
   ./simfactory/bin/sim submit magTOV_Cowling_unigrid --parfile=./arrangements/AsterX/AsterX/par/magTOV_Cowling_unigrid.par --config=<config_name> --allocation=m3374 --procs=1 --num-threads=1 --ppn-used=1 --walltime 00:5:00 --machine=perlmutter-p1
   ```
 
-### Profiling
-
-nvidia's system and compute profilers offer a way to profile GPU code performance on the system and kernel level. There are also options to add to the  compiler that can output useful information at compile time.
-
-```
-CUCCFLAGS = [...]  --ptxas-options=-v
-```
-
-will make the compiler report on register usage of kernels that it asesmbles.
-
-```
-CUCCFLAGS = [...] -generate-line-info
-```
-
-corresponds to `-g` for CPU code and includes line number information in the executable that are used by `nsight-compute`.
-
-Running `nsight-compute` requires adding to the RunScript
-
-```
-srun --ntasks-per-node=1 dcgmi profile --pause
-srun ncu -o report-%h-%p.ncu-rep --set full --nvtx --nvtx-include=Fluxes @EXECUTABLE@ -L 3 @PARFILE@
-```
-
-which will profile kernels within the region marked by
-
-```
-#ifdef __CUDACC__
-  const nvtxRangeId_t range = nvtxRangeStartA("Fluxes");
-#endif
-[...]
-#ifdef __CUDACC__
-  nvtxRangeEnd(range);
-#endif
-```
-
-See Perlmutter's help pages on nsight: https://docs.nersc.gov/tools/performance/nvidiaproftools/
-
 ### Build system notes (mostly for mentors)
 
 The build system ultimately uses just `make` but with some auto-generated code (which is not in the performance critical path). Environment modules being loaded are those in the `envsetup` entry in the file `simfactory/mdb/machines/perlmutter-p1.ini`. Compilers and other options are in `simfactory/mdb/optionlists/perlmutter-p1.cfg`. SLURM script is in `simfactory/mdb/submitscript/perlmutter-p1.sub` and it runs the actual code as a bash script in `simfactory/mdb/runscripts/perlmutter-p1.run`.
@@ -259,6 +222,44 @@ srun nsys profile --stats=true @EXECUTABLE@ -L 3 @PARFILE@
 - Once the report files (ending with extensions `.nsys-rep` and `.sqlite`) are generated in the simulation folder, they could be copied to the local workstation, and loaded onto the NVIDIA Nsights system software.
 
 - Link to download the software: https://developer.nvidia.com/nsight-systems/get-started
+
+### Profiling using nsight-compute
+
+nvidia's system and compute profilers offer a way to profile GPU code performance on the system and kernel level. There are also options to add to the  compiler that can output useful information at compile time.
+
+```
+CUCCFLAGS = [...]  --ptxas-options=-v
+```
+
+will make the compiler report on register usage of kernels that it asesmbles.
+
+```
+CUCCFLAGS = [...] -generate-line-info
+```
+
+corresponds to `-g` for CPU code and includes line number information in the executable that are used by `nsight-compute`.
+
+Running `nsight-compute` requires adding to the RunScript
+
+```
+srun --ntasks-per-node=1 dcgmi profile --pause
+srun ncu -o report-%h-%p.ncu-rep --set full --nvtx --nvtx-include=Fluxes @EXECUTABLE@ -L 3 @PARFILE@
+```
+
+which will profile kernels within the region marked by
+
+```
+#ifdef __CUDACC__
+  const nvtxRangeId_t range = nvtxRangeStartA("Fluxes");
+#endif
+[...]
+#ifdef __CUDACC__
+  nvtxRangeEnd(range);
+#endif
+```
+
+See Perlmutter's help pages on nsight: https://docs.nersc.gov/tools/performance/nvidiaproftools/
+
 
 ## Tasks 
 
