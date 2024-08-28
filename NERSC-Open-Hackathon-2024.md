@@ -211,6 +211,8 @@ This let's one more easily play with options and adding bits to the command line
 
 - AsterX Team introduction slides [here](https://docs.google.com/presentation/d/1Zy4hhFoBWTCQSKo5bgdlUE4DoOB1Z3hcCdF9VhEb6PA/edit?usp=sharing)
 
+- CUDA [optimization guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#arithmetic-instructions) by NVIDIA
+
 ## Profiling using NVIDIA Nsight Systems:
 
 - To generate the profile reports, the Perlmutter `RunScript` (located at Cactus/simfactory/mdb/runscripts/perlmutter-p1.run) needs to be modified, before submitting the job. Within the runscript, one can add the option `nsys profile --stats=true` before the executable name. 
