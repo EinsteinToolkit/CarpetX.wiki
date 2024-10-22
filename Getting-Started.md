@@ -27,7 +27,7 @@ Using a thornlist the steps **on a typical Ubuntu/Linux workstation** with packa
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents --root Cactus --parallel --no-shallow https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
+./GetComponents --root Cactus --parallel --no-shallow https://bitbucket.org/einsteintoolkit/manifest/raw/master/einsteintoolkit.th
 
 cd Cactus
 ./simfactory/bin//sim setup-silent
