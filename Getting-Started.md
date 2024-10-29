@@ -104,10 +104,10 @@ LD = nvcc --compiler-bindir g++ -g -fno-lto --forward-unknown-to-host-compiler -
 DISABLE_INT16=yes
 DISABLE_REAL16=yes
 ```
-Finally add / change `LIBS` to include `nvToolsExt`:
+Finally add / change `LIBS` to include `nvToolsExt` and `curand`:
 
 ```
-LIBS = gfortran nvToolsExt
+LIBS = gfortran nvToolsExt curand
 ```
 
 Finally create a fresh configuration
