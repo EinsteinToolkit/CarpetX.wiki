@@ -1,3 +1,3 @@
 [Jay Kalinani](https://ccrg.rit.edu/user/jay.kalinani) presented on the Guided Moments neutrino transport scheme.
 
-The [guided moments scheme](http://lists.einsteintoolkit.org/pipermail/carpetx-developers/attachments/20250417/2b8e9f79/attachment-0001.pdf) provides a method to combine a 2-moment M1 scheme with a Monte Carlo scheme to handle neutrino transport efficiently in both optically thin and thick regions as well as the intermediate region.
+The [guided moments scheme](http://lists.einsteintoolkit.org/pipermail/carpetx-developers/attachments/20250306/acebbf58/attachment-0001.pdf) provides a method to combine a 2-moment M1 scheme with a Monte Carlo scheme to handle neutrino transport efficiently in both optically thin and thick regions as well as the intermediate region.
