@@ -4,11 +4,11 @@ If looking for projects to contribute to, a non-exhaustive, non-binding list of 
 * update of Weyl thorn to get waveforms
 	* speed
 	* GPU support
-* full BBH run
-* test / verify subcycling in time for BBH simulations
+* <strike>full BBH run</strike>
+* <strike>test / verify subcycling in time for BBH simulations</strike>
 * full hydro code
-	* MHD
-	* microphysical EOS
+	* <strike>MHD</strike>
+	* microphysical EOS on GPUs
 	* neutrinos etc.
 * postprocessing / analysis tools
 * tutorial for new users, currently only have wiki page: [Getting Started](Getting-Started)
