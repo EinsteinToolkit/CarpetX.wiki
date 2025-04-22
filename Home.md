@@ -17,6 +17,7 @@
 
 # Presentations
 *   [2025 Particle subsystem in CarpetX](Particle‐System‐CarpetX)
+*   [2025 The Guided Moments formalism](Guided-Moments-Intro)
 *   [2023 NewRadX introduction](NewRadX-Intro)
 *   [2022 ET US meeting at UIDaho](https://einsteintoolkit.github.io/et2022uidaho/lectures/29-Talk5/index.html)
 *   [2021 ET US meeting at UIllinois](https://einsteintoolkit.github.io/et2021uiuc/lectures/27-ErikSchnetter/index.html)
