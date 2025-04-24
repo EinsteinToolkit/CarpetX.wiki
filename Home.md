@@ -36,10 +36,10 @@
 *   vertex centered grid functions by default: done
 *   test multi-node GPU support: done
 *   checkpoint / restart: done
-*   test a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time
-*   subcycling in time, likely using runge-kutta prolongation
+*   test a qc0 run or similar to compare results and speed to Carpet w/o subcycling in time: done
+*   subcycling in time, likely using Runge-Kutta prolongation
     *   allow flexibiliy of subcycling vs no subcycling on a per level case, currently partially implemented
-    *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main
+    *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main, proof of principle done
     *   ET wiki with information: [https://docs.einsteintoolkit.org/et-docs/Prolongation](https://docs.einsteintoolkit.org/et-docs/Prolongation)
     *   [CarpetX prolongation and subcycling notes](Subcycling)
 *   Con2Prim: as a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
@@ -52,7 +52,7 @@ Science runs would be say a MHD driven supernova with tracer particles and a neu
 *   vertex centered (sampled) grid with AMR for metric: done
 *   staggered grid for magnetic field
 *   subcycling in time
-    *   Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support)
+    *   Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support): proof of principle done
     *   notes on the [Einstein Toolkit wiki](https://docs.einsteintoolkit.org/et-docs/Prolongation)
 *   some sort refluxing for fluid due to subcycling in time
 *   some sort of monopole avoiding prolongation scheme for B
