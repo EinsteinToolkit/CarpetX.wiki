@@ -5,7 +5,7 @@
 *   [Thorns using CarpetX](CarpetXThorns)
 *   [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
 *   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
-*   Join the [weekly phone call](https://ubc.zoom.us/j/66033196685?pwd=zxXTpcrBY1L7nT2kNFITm71ZuoZEiO.1) Thu 11am / noon ET (alternating weeks)
+*   Join the [weekly phone call](https://ubc.zoom.us/j/66033196685?pwd=zxXTpcrBY1L7nT2kNFITm71ZuoZEiO.1) Thu 11am ET
 
 # Workshops and hackathons
 
