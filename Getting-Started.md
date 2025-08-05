@@ -133,7 +133,7 @@ Deep Bayou uses the thornlist in the CarpetX wiki Getting Started document:
 ```
 curl -kLO https://raw.githubusercontent.com/gridaphobe/CRL/master/GetComponents
 chmod a+x GetComponents
-./GetComponents https://raw.githubusercontent.com/jaykalinani/AsterX/main/Docs/thornlist/asterx.th
+./GetComponents https://github.com/EinsteinToolkit/AsterX/raw/refs/heads/main/Docs/thornlist/asterx.th
 
 cd Cactus
 ./simfactory/bin/sim setup-silent
