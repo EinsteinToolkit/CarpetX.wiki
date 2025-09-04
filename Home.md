@@ -18,7 +18,7 @@
 # Presentations
 *   [2025 nuX_M1 code](nu-M1-status-report) -- Sept 18
 *   [2025 MC status report](MC-status-report) -- Sept 11
-*   [2025 AMR-data-files](AMR-data-files)
+*   [2025 AMR data files](AMR-data-files)
 *   [2025 Fortran scheduled functions](Fortran-Scheduled-Functions)
 *   [2025 Particle subsystem in CarpetX](Particle‐System‐CarpetX)
 *   [2025 The Guided Moments formalism](Guided-Moments-Intro)
