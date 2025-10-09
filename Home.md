@@ -17,7 +17,7 @@
 
 # Presentations
 *   [2025 Subcycling in time](subcycling) -- Oct 16
-*   [2025 IMEX scheme for CarpetX](IMEX-for-CarpetX) -- Oct 09
+*   [2025 IMEX scheme for CarpetX](IMEX-for-CarpetX)
 *   [2025 nuX_M1 code](nu-M1-status-report)
 *   [2025 MC status report](MC-status-report)
 *   [2025 AMR data files](AMR-data-files)
