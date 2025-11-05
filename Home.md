@@ -16,7 +16,7 @@
 *   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
 # Presentations
-*   [2025 Subcycling in time](subcycling) -- Nov 06
+*   [2025 Subcycling in time](subcycling) -- TBD
 *   [2025 IMEX scheme for CarpetX](IMEX-for-CarpetX)
 *   [2025 nuX_M1 code](nu-M1-status-report)
 *   [2025 MC status report](MC-status-report)
