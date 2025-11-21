@@ -1,3 +1,9 @@
+## Presentation recordings
+
+[Liwei Ji](https://ccrg.rit.edu/user/liwei.ji) presented on the current implementation in CarpetX and what it will take to merge into CarpetX master.
+
+A [recording](https://www.youtube.com/watch?v=8G6QtyjWpMU) of the presentation is available online.
+
 ## Refinement level groups
 
 CarpetX collects refinement levels that can be acted one at a given moment in the simulation in a structure `active_levels` which is a an interval of refinement levels [min_level, max_level). During the EVOL timebin this set is constructed as all the refinement levels that are at the current time and share a common time refinement factor (indicated by the `subcylcing_level` member of `leveldata`).
