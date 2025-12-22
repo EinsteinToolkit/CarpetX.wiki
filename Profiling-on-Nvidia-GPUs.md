@@ -75,6 +75,11 @@ Finally, while not strictly necessary, it would be nice to wrap the above additi
 ```
 Compiling with different compilers, e.g. if you are compiling the code for CPU applications, will just result in the annotations being ignored.
 
+Finally, we also suggest adding `-generate-line-info` to the CUDA compiler flags to your Optionlist. This allows you to resolve the source code in the Nsight Compute report and identify the lines in the code causing performance issues.
+```
+CUCCFLAGS = [...] -generate-line-info
+```
+
 ## Start with a small simulation
 Once we decide which routine to profile in detail, we should set up a small simulation which can be finished quickly and does not require a lot of memory. If the memory usage is too high, this can lead to the profiler hanging.
 
@@ -181,9 +186,8 @@ At the end of the optimizations, we are still not able to move either of the ker
 ## Profiling guidelines
 [Tutorial recording from ALCF](https://www.youtube.com/watch?v=fsC3QeZHM1U)
 
-[NERSC documentation on Nvidia performance tools](https://docs.nersc.gov/tools/performance/nvidiaproftools/)
-
 [Profiling guide from NASA HECC](https://www.nas.nasa.gov/hecc/support/kb/performance-analysis-of-your-gpu-cuda-kernels-with-nsight-compute-cli_706.html)
+
 [8 steps to 3.7TFLOPS/s](https://arxiv.org/pdf/2008.11326)
 
 [Roofline analysis](https://developer.nvidia.com/blog/accelerating-hpc-applications-with-nsight-compute-roofline-analysis/)
