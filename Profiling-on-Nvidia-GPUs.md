@@ -152,7 +152,7 @@ In our case, our kernel has a very high GPU register usage that causes data to b
 ## Optimizations and results
 The first step we took was to separating the Ricci tensor calculation out as a standalone kernel, so we will profile two kernels at once in the following. Immediately, we see that the overall runtime improved from 79.57ms to 58.87ms.
 
-We then went on several rounds of profiling and optimizing bits of the code by reducing temporary variables, making use of data locality, increasing cache hitrates. To identify hotspots in the source code, we checked for Live register use in the "Source" section of the profiler report. The optimizations where we saw the biggest improvements were from **#6 (replacing division)**, **#7 (Fuse derivative computations)**, and **#8 (Refactor the Ricci calculation)**. In the end, we ended up with a total execution time of 17.64 ms, a significant improvement over the baseline of 79 ms!
+We then went on several rounds of profiling and optimizing bits of the code by reducing temporary variables, making use of data locality, increasing cache hitrates. To identify hotspots in the source code, we checked for Live register use in the "Source" section of the profiler report. The optimizations where we saw the biggest improvements were from **#6 (replacing division)**, **#7 (Fuse derivative computations)**, and **#8 (Refactor the Ricci calculation)**.
 
 Left: Ricci tensor kernel
 Right: RHS calculation kernel reusing the Ricci tensor
@@ -170,7 +170,7 @@ Right: RHS calculation kernel reusing the Ricci tensor
 | [9](https://bitbucket.org/canuda/canudax_lean/commits/d481f338a16ad5caecff98f93f17146e3a058495) | 6.69 ms  | 33.56 %            | 43.84 %           | 11.29 ms | 26.23 %            | 40.44 %           | Make use of tensor symmetries and not recompute the                    |
 | 10                                                                                              | 6.39 ms  | 34.82 %            | 46.20 %           | 11.25 ms | 26.02 %            | 46.20 %           | Reduce the block size of kernel launch from 256->1280                  |
 
-At the end of the optimizations, we are still not able to move either of the kernels into the compute bound region (compute throughput >60%). Some of the reasons include the still-high register pressure, uncoalesced global memory loads coming from computing finite-difference stencils, and uncoalesced writes to grid functions to global memory.
+At the end of the optimizations, we are still not able to move either of the kernels into the compute bound region (compute throughput >60%). Some of the reasons include the still-high register pressure, uncoalesced global memory loads coming from computing finite-difference stencils, and uncoalesced writes to grid functions to global memory. However, we ended up with a total execution time of 17.64 ms, a significant (~4x) speedup over the baseline of 79 ms!
 
 
 # Resources and references
