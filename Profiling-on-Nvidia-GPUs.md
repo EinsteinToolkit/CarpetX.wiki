@@ -36,6 +36,8 @@ For GPU runs, we desire exactly one large continuous chunk of memory per GPU. To
 ### Timeline view
 The timeline view presents hardware usage metrics over the duration of the application.
 For a CarpetX simulation, it is easy to check which scheduled functions are being executed during the timeline by expanding the **NVTX** rows, and check the corresponding hardware usage for the duration of a particular function.
+<img width="1262" height="507" alt="image" src="https://github.com/user-attachments/assets/50a95b29-847b-4f79-8b13-c26d06a428a7" />
+
 
 It may be useful to first look at the GPU's SM (streaming multiprocessor) throughput, SM warp occupancy, and memory bandwidth.
 - If the average **SM throughput** is not high (say <60%), this might be a symptom that the GPU is waiting for data from the GPU
@@ -43,6 +45,7 @@ It may be useful to first look at the GPU's SM (streaming multiprocessor) throug
 
 ### Stats system view
 The stats system view presents execution statistics of different kernels or ranges of the program. For CarpetX simulations, it's probably most informative to start with the **NVTX Start/End Range Summary**. We can get an overview of the average, min/max, median, stddev of the duration of each NVTX range, which can let us know if any section of the application takes particularly long, or has a high variance in the execution time.
+<img width="1000" height="160" alt="Screenshot from 2025-12-10 12-05-46" src="https://github.com/user-attachments/assets/32206182-ebfe-4caa-ab38-b4200c1172b1" />
 
 
 # Setting up your code and simulation
@@ -133,6 +136,9 @@ Here we document the steps whereby we improved the performance of the RHS routin
 We started with the unoptimized RHS routine as our baseline result, which contained one giant kernel. The overall GPU utilization is poor because the compute and memory throughput are both very low. Usually a kernel would achieve either a high compute or memory throughput, and having neither hints at something deeper that prevents the GPU from efficiently doing the work.
 
 In our case, our kernel has a very high GPU register usage that causes data to be spilled to global memory, which is off-the chip and has a very high latency. As a result, GPU threads can remain idle while waiting for data to be transferred back to the chip, which the profiler noted as "long scoreboard stalls".
+<img width="1000" height="530" alt="image" src="https://github.com/user-attachments/assets/60a2adfd-2980-4691-a437-cafc73574599" />
+
+
 
 |                                                                                                 | Duration | Compute throughput | Memory throughput |
 | ----------------------------------------------------------------------------------------------- | -------- | ------------------ | ----------------- |
@@ -141,7 +147,7 @@ In our case, our kernel has a very high GPU register usage that causes data to b
 ## Optimizations and results
 The first step we took was to separating the Ricci tensor calculation out as a standalone kernel, so we will profile two kernels at once in the following. Immediately, we see that the overall runtime improved from 79.57ms to 58.87ms.
 
-We then went on several rounds of profiling and optimizing bits of the code by reducing temporary variables, making use of data locality, increasing cache hitrates. The optimizations where we saw the biggest improvements were from **#6 (replacing division)**, **#7 (Fuse derivative computations)**, and **#8 (Refactor the Ricci calculation)**. In the end, we ended up with a total execution time of 17.64 ms, a significant improvement over the baseline of 79 ms!
+We then went on several rounds of profiling and optimizing bits of the code by reducing temporary variables, making use of data locality, increasing cache hitrates. To identify hotspots in the source code, we checked for Live register use in the "Source" section of the profiler report. The optimizations where we saw the biggest improvements were from **#6 (replacing division)**, **#7 (Fuse derivative computations)**, and **#8 (Refactor the Ricci calculation)**. In the end, we ended up with a total execution time of 17.64 ms, a significant improvement over the baseline of 79 ms!
 
 Left: Ricci tensor kernel
 Right: RHS calculation kernel reusing the Ricci tensor
