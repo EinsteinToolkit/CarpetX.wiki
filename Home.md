@@ -16,6 +16,7 @@
 *   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
 # Presentations
+*   [2026 Higher order schemes in AsterX](HO-in-AsterX)
 *   [2025 Subcycling in time](subcycling)
 *   [2025 IMEX scheme for CarpetX](IMEX-for-CarpetX)
 *   [2025 nuX_M1 code](nu-M1-status-report)
