@@ -62,7 +62,7 @@ Science runs would be say a MHD driven supernova with tracer particles and a neu
     *   Runge-Kutta prolongation into mesh refinement boundaries to avoid "buffer" zones (which AMReX may not support): proof of principle done
     *   notes on the [Einstein Toolkit wiki](https://docs.einsteintoolkit.org/et-docs/Prolongation)
 *   some sort refluxing for fluid due to subcycling in time
-*   some sort of monopole avoiding prolongation scheme for B
+*   some sort of [monopole avoiding prolongation scheme](mhd-prolongation-schemes) for B
 *   some sort of scheme that conserves magnetic flux at mesh refinement boundaries
 *   support for 2D (prevent refinement in the Z-direction)
 *   interpolators to get values of fields at particle locations: done
