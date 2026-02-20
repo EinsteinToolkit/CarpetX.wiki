@@ -16,6 +16,7 @@
 *   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
 # Presentations
+*   [2026 MHD prolongation schemes](mhd-prolongation-schemes)
 *   [2026 Vibe coding demo](vibe-coding-demo)
 *   [2026 Higher order schemes in AsterX](HO-in-AsterX)
 *   [2025 Subcycling in time](subcycling)
