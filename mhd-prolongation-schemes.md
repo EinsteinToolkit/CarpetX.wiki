@@ -13,4 +13,4 @@ Papers with methods that are being explored:
 * "Curl constraint-preserving reconstruction and the guidance it gives for mimetic scheme design" D. Balsara et al., [arxiv](https://arxiv.org/abs/2009.03522)
 
 Files:
-* Presentation RIT Group [prolongation_carpetx_RIT_group.pdf](https://github.com/user-attachments/files/25424857/prolongation_carpetx_RIT_group.pdf)
+* Presentation RIT Group [prolongation_carpetx_RIT_group.pdf](https://github.com/user-attachments/files/25424857/prolongation_carpetx_RIT_group.pdf) [Recording](https://youtu.be/r5yY59PWjgI)
