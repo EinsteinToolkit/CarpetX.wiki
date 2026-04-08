@@ -52,7 +52,7 @@
     *   lead by Liwei Ji @[lwJi](https://github.com/lwJi), code at: https://github.com/lwJi/Infino.jl/tree/main, proof of principle done
     *   ET wiki with information: [https://docs.einsteintoolkit.org/et-docs/Prolongation](https://docs.einsteintoolkit.org/et-docs/Prolongation)
     *   [CarpetX prolongation and subcycling notes](Subcycling)
-    *.  [Subcycling Tutorial](https://github.com/lwJi/Tutorial-Subcycling)
+    *   [Subcycling Tutorial](https://github.com/lwJi/Tutorial-Subcycling)
 *   Con2Prim: as a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
 # CarpetX desired feature list
