@@ -2,6 +2,10 @@
 
 [Liwei Ji](https://ccrg.rit.edu/user/liwei.ji) presented on the current implementation in CarpetX and what it will take to merge into CarpetX master.
 
+A [recording](https://youtu.be/EpPWpt4IKeo) of the presentation is available online.
+
+[Liwei Ji](https://ccrg.rit.edu/user/liwei.ji) presented on the current implementation in CarpetX and what it will take to merge into CarpetX master.
+
 A [recording](https://www.youtube.com/watch?v=8G6QtyjWpMU) of the presentation is available online.
 
 ## Refinement level groups
