@@ -2,6 +2,8 @@
 
 [Slides](files/2026_SummationByParts.pdf) are available.
 
-Corresponding eprint on arXiv: https://arxiv.org/abs/2606.05155
+<!--
 
 A [recording](https://youtu.be/qw0FZpXQC2w) of the presentation is available online.
+
+-->
