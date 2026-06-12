@@ -16,7 +16,7 @@
 *   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
 # Presentations
-*   [2026 Summation by parts operators in curvilinear coordinates](summation-by-parts)
+*   [2026 Summation by parts operators in curvilinear coordinates](Summation-by-Parts--Operators-for-curvilinear-coordinate-systems)
 *   [2026 Subcycling in time](subcycling)
 *   [2026 CapyrX](CapyrX)
 *   [2026 MHD prolongation schemes](mhd-prolongation-schemes)
