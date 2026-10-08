@@ -3,7 +3,7 @@
 *   [Guide to getting started](Getting-Started)
 *   [Partial list of supported compilers](CompilerCompatibility)
 *   [Thorns using CarpetX](CarpetXThorns)
-*   [Mailing list](https://lists.einsteintoolkit.org/mailman/listinfo/carpetx-developers)
+*   [Mailing list](https://lists.einsteintoolkit.org/postorius/lists/carpetx-developers.lists.einsteintoolkit.org/)
 *   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
 *   Join the [weekly zoom call](WeeklyZoomInfo) Monday 10am ET [via Zoom](https://ubc.zoom.us/j/66033196685?pwd=zxXTpcrBY1L7nT2kNFITm71ZuoZEiO.1)
 
