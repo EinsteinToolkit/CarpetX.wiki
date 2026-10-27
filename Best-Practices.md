@@ -4,6 +4,8 @@
 
 ### Synchronization
 
+RH: maybe what we really want to allow / forbid are "stencil operations" (not SYNC though they will require a SYNC).
+
 Sync is forbidden unless it's explicitly allowed here.
 
 Time bin where sync is allowed
