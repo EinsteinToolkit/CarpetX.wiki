@@ -4,7 +4,7 @@
 
 ### Synchronization
 
-Sync is forbidden unless it's explicit allowed here.
+Sync is forbidden unless it's explicitly allowed here.
 
 Time bin where sync is allowed
 
