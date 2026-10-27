@@ -14,12 +14,12 @@ Time bin where sync is allowed
 * `CCTK_EVOL`
 * `CCTK_POSTREGRID`
 * `CCTK_POSTRESTRICT`
+* `CCTK_POST_RECOVER_VARIABLES` (cannot recompute variables but grid may have changed)
 
 Time bin where sync is forbidden
 
 * `CCTK_WRAGH`
 * `CCTK_PARAMCHECK`
-* `CCTK_POST_RECOVER_VARIABLES`
 * `CCTK_POSTPOSTINITIAL`
 * `CCTK_POSTSTEP`
 * `CCTK_ANALYSIS`
