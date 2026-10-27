@@ -1,10 +1,6 @@
 Topic: CarpetX developer call
 
-Time: Every week on Thu, 10AM US Central time
-
-Please download and import the following iCalendar (.ics) files to your calendar system.
-
-Weekly: https://ubc.zoom.us/meeting/u5ItdOqppz0sEtHK3F-p2m4k2tuwRB3yTetg/ics?icsToken=98tyKu-urjgpG92TthGCR_MAAojCb-vxmCFdj7d1t0zDTjABb1f9ZPZXJYBdQ8Hk
+Time: Every week on Mon, 9AM US Central time
 
 Join Zoom Meeting:
 https://ubc.zoom.us/j/66033196685?pwd=zxXTpcrBY1L7nT2kNFITm71ZuoZEiO.1
