@@ -1,0 +1,31 @@
+# Best Practices
+
+## Subcycling
+
+### Synchronization
+
+Sync is forbidden unless it's explicit allowed here.
+
+Time bin where sync is allowed
+
+* `CCTK_INITIAL`
+* `CCTK_POSTINITIAL`
+* `CCTK_PRESTEP`
+* `CCTK_EVOL`
+* `CCTK_POSTREGRID`
+* `CCTK_POSTRESTRICT`
+
+Time bin where sync is forbidden
+
+* `CCTK_WRAGH`
+* `CCTK_PARAMCHECK`
+* `CCTK_POST_RECOVER_VARIABLES`
+* `CCTK_POSTPOSTINITIAL`
+* `CCTK_POSTSTEP`
+* `CCTK_ANALYSIS`
+
+Time bin where sync should not be used
+
+* `CCTK_BASEGRID`
+
+
