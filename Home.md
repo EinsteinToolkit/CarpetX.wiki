@@ -1,4 +1,4 @@
-# Getting started
+<h2 id="getting-started">Getting started</h2>
 
 *   [Guide to getting started](Getting-Started)
 *   [Partial list of supported compilers](CompilerCompatibility)
@@ -7,7 +7,7 @@
 *   [Chat channel](https://app.gitter.im/#/room/#EinsteinToolkit_CarpetX:gitter.im)
 *   Join the [weekly zoom call](WeeklyZoomInfo) Monday 10am ET [via Zoom](https://ubc.zoom.us/j/66033196685?pwd=zxXTpcrBY1L7nT2kNFITm71ZuoZEiO.1)
 
-# Workshops and hackathons
+<h2 id="workshops-and-hackathons">Workshops and hackathons</h2>
 
 *   [2024 NERSC Open Hackathon](NERSC-Open-Hackathon-2024)
 *   [2023 Frontier Hackathon](Frontier-Hackathon-2023)
@@ -15,7 +15,8 @@
 *   [2022 ET UIdaho workshop](2022UIdaho-workshop)
 *   [2021 NERSC GPU Hackathon](NERSC-GPU-Hackathon-2021)
 
-# Presentations
+<h2 id="presentations">Presentations</h2>
+
 *   [2026 nuX_M1 code](nu-M1-status-report)
 *   [2026 Summation by parts operators in curvilinear coordinates](Summation-by-Parts--Operators-for-curvilinear-coordinate-systems)
 *   [2026 Subcycling in time](subcycling)
@@ -36,7 +37,7 @@
 *   [2021 ET US meeting at UIllinois](https://einsteintoolkit.github.io/et2021uiuc/lectures/27-ErikSchnetter/index.html)
 *   [2021 ET User call](https://www.einsteintoolkit.org/seminars/2021_03_18/index.html)
 
-# CarpetX ideas
+<h2 id="carpetx-ideas">CarpetX ideas</h2>
 
 *   ideas: call scheduled functions with full MFab: done
 *   ideas: use OpenMP tasking or similar to have a more task based  
@@ -44,7 +45,7 @@
 *   [work item ideas](work-items)
 *   [virtual function on GPUs](virtual-functions-on-GPUs)
 
-# CarpetX implementation tasks
+<h2 id="carpetx-implementation-tasks">CarpetX implementation tasks</h2>
 
 *   vertex centered grid functions by default: done
 *   test multi-node GPU support: done
@@ -58,7 +59,7 @@
     *   [Subcycling Tutorial](https://github.com/lwJi/Tutorial-Subcycling)
 *   Con2Prim: as a first step we will use [Reprimand](https://github.com/wokast/RePrimAnd) to reduce the complexity of code we implement. Instructions for this are found [here](Con2Prim)
 
-# CarpetX desired feature list
+<h2 id="carpetx-desired-feature-list">CarpetX desired feature list</h2>
 
 Science runs would be say a MHD driven supernova with tracer particles and a neutrino evolution scheme. This would require these abilities:
 
