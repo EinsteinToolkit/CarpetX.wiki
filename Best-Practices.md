@@ -30,4 +30,7 @@ Time bin where sync should not be used
 
 * `CCTK_BASEGRID`
 
+> Comment:
+> - `POSTRESTRICT` and `POSTREGRID` are just for "cleanup" and will be called by the driver whenever it does somthing that requires that "cleanup".
+> - `POSTSTEP` and `ANALYSIS` are regular parts of the evolution loop.
 
