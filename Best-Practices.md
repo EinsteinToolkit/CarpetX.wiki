@@ -34,6 +34,6 @@ Time bin where sync should not be used
 
 > Comment:
 > - `EVOL` runs per step group, coarse levels first, and the integrator owns the coarse-fine ghosts of the evolved state.
-> - `POSTRESTRICT` and `POSTREGRID` are just for "cleanup" and will be called by the driver whenever it does somthing that requires that "cleanup".
 > - `POSTSTEP` and `ANALYSIS` are the end-of-step bins: they run once per iteration on the levels at the current time, after restriction.
+> - `POSTRESTRICT` and `POSTREGRID` are just for "cleanup" and will be called by the driver whenever it does something that requires that "cleanup".
 
