@@ -27,15 +27,13 @@ Time bin where sync is forbidden
 * `CCTK_POSTPOSTINITIAL`
 * `CCTK_POSTSTEP`
 * `CCTK_ANALYSIS`
-* `CCTK_CHECKPOINT`
-* `CCTK_TERMINATE`
 
 Time bin where sync should not be used
 
 * `CCTK_BASEGRID`
 
 > Comment:
-> - `PRESTEP` and `EVOL` are the step bins: they run per step group, coarse levels first, and the integrator owns the coarse-fine ghosts of the evolved state.
+> - `EVOL` runs per step group, coarse levels first, and the integrator owns the coarse-fine ghosts of the evolved state.
 > - `POSTRESTRICT` and `POSTREGRID` are just for "cleanup" and will be called by the driver whenever it does somthing that requires that "cleanup".
-> - `POSTSTEP`, `ANALYSIS`, `CHECKPOINT` and `TERMINATE` are the end-of-step bins: they run once per iteration on the levels at the current time, after restriction.
+> - `POSTSTEP` and `ANALYSIS` are the end-of-step bins: they run once per iteration on the levels at the current time, after restriction.
 
