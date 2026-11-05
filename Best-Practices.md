@@ -6,7 +6,7 @@
 
 RH: maybe what we really want to allow / forbid are "stencil operations" (not SYNC though they will require a SYNC).
 
-LJ: Under subcycling `CCTK_POSTSTEP` and `CCTK_ANALYSIS` run only on the levels at the current time, and the coarser levels have already stepped ahead. With level 0 at `dt` and level 1 at `dt/2`, the fine ghosts would need coarse data at `dt/2`, but level 0 only has its state at `dt` and its `POSTSTEP` result at `0`. In `CCTK_EVOL` the RK dense output fills this gap; nothing does for a quantity computed in `POSTSTEP`. So a stencil in these bins is only possible when every level is at the current time; otherwise it stays interior with invalid ghosts.
+LJ: Under subcycling `CCTK_POSTSTEP` and `CCTK_ANALYSIS` run only on the levels at the current time, and the coarser levels have already stepped ahead. With level 0 at `dt` and level 1 at `dt/2`, the fine ghosts would need coarse data at `dt/2`, but level 0 only has its state at `dt` and its `POSTSTEP` result at `0`. In `CCTK_EVOL` the RK dense output fills this gap for the state, and a derived quantity with two time levels gets its ghosts from a linear time blend of the coarse level; nothing does for a quantity computed in `POSTSTEP`. So a stencil in these bins is only possible when every level is at the current time; otherwise it stays interior with invalid ghosts.
 
 Sync is forbidden unless it's explicitly allowed here.
 
