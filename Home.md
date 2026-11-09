@@ -17,6 +17,7 @@
 
 ## Presentations
 
+*   [2026 MUSES framework](2026_MUSES)
 *   [2026 nuX_M1 code](nu-M1-status-report)
 *   [2026 Summation by parts operators in curvilinear coordinates](Summation-by-Parts--Operators-for-curvilinear-coordinate-systems)
 *   [2026 Subcycling in time](subcycling)
