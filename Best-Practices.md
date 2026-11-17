@@ -1,5 +1,10 @@
 # Best Practices
 
+* Disagreement between author and reviewers -> Discussed in Meetings
+* Summary of the changes
+    - anouncement of changes
+    - ask for feedback
+
 ## Subcycling
 
 ### Synchronization
