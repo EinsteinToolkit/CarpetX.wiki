@@ -17,6 +17,7 @@
 
 ## Presentations
 
+*   [2026 Higher order schemes in AsterX](HO-in-AsterX)
 *   [2026 EntropyEOS](2026_EntropyEOS)
 *   [2026 MUSES framework](2026_MUSES)
 *   [2026 nuX_M1 code](nu-M1-status-report)
